@@ -73,7 +73,7 @@ def texture(o, V, N, headmask, coat, ao, name, tint=None, own=None):
         q = np.einsum('ij,ijk->ik', w, own[fa[t]]); k = ~np.isnan(q[:, 0]); col[k] = q[k]; col = np.clip(col * np.einsum('ij,ij->i', w, tint[fa[t]])[:, None], 0, 1)
         if STRAND[0] is not None:                                # fine hair along each lock of a mane
             from coat import noise
-            z = np.einsum('ij,ijk->ik', w, STRAND[0][fa[t]]); g_ = z[:, 2] > .5; z = z[g_]; hr = .6 * noise(np.stack([z[:, 0] * 7, z[:, 1] * .9, z[:, 0] * 0], 1), 1, 3) + .4 * noise(np.stack([z[:, 0] * 15, z[:, 1] * 1.6, z[:, 0] * 0], 1), 1, 4); col[g_] = np.clip(col[g_] * (1 + .42 * (hr - .5))[:, None], 0, 1)
+            z = np.einsum('ij,ijk->ik', w, STRAND[0][fa[t]]); g_ = z[:, 2] > .5; z = z[g_]; hr = .6 * noise(np.stack([z[:, 0] * 7, z[:, 1] * .9, z[:, 0] * 0], 1), 1, 3) + .4 * noise(np.stack([z[:, 0] * 15, z[:, 1] * 1.6, z[:, 0] * 0], 1), 1, 4); col[g_] = np.clip(col[g_] * (1 + (.42 if z[:, 2].mean() > .8 else .20) * (hr - .5))[:, None], 0, 1)
     im = np.zeros((TEX, TEX, 3)); im[got] = col; im = grey((im, got.copy())); img = bpy.data.images.new(name, TEX, TEX); img.pixels.foreach_set(np.concatenate([im, np.ones((TEX, TEX, 1))], 2).astype(np.float32).ravel()); img.filepath_raw = os.path.join(HERE, "out", name + ".png"); img.file_format = "PNG"; img.save(); img.pack(); return img
 MATS = {"Acc": (.65, 0, 0), "Cloth": (.85, 0, 0), "Metal": (.28, .85, 0), "Gem": (.12, 0, .12), "Glass": (.15, 0, .1), "Glow": (.6, 0, .9), "Eye": (.35, 0, 0), "Trim": (.6, 0, 0), "EyeClosed": (.6, 0, 0), **{n: (.6, 0, 0) for n in ("LidAngry", "LidHalf", "EyeHappy", "EyeWide", "MouthOpen", "MouthSnarl")}}
 def material(name, img=None):
@@ -104,7 +104,7 @@ def build(cid):
     else:
         bv, bq = cat.body_sculpt(.11 if DRAFT else .08).mesh(); eyes.place(cat); hv, hq = cat.head_sculpt(.07 if DRAFT else .05).mesh(); os.makedirs(os.path.dirname(cf), exist_ok=True); pickle.dump((bv, bq, hv, hq), open(cf, "wb"))
     t1 = time.time()
-    big = spec.get("detail", 1.0); body = toy("Body", bv, bq, int((5400 if cat.a.get('long', 0) > .6 else 8300 if cat.a.get('long', 0) > 0 else 9600 if cat.a["tufts"] > 0 else 5200) * big)); head = toy("Head", hv, hq, int((5200 if cat.a.get('long', 0) > .6 else 7000 if cat.a.get('long', 0) > 0 else 8300 if cat.a["tufts"] > 0 else 4700) * big)); BV, BN = arr(body); HV, HN = arr(head); bf = np.array([p.vertices[:] for p in body.data.polygons]); hf = np.array([p.vertices[:] for p in head.data.polygons])
+    big = spec.get("detail", 1.0); body = toy("Body", bv, bq, int((5400 if cat.a.get('long', 0) > .6 else 4600 if cat.a.get('long', 0) > 0 else 9600 if cat.a["tufts"] > 0 else 5200) * big)); head = toy("Head", hv, hq, int((5200 if cat.a.get('long', 0) > .6 else 5000 if cat.a.get('long', 0) > 0 else 8300 if cat.a["tufts"] > 0 else 4700) * big)); BV, BN = arr(body); HV, HN = arr(head); bf = np.array([p.vertices[:] for p in body.data.polygons]); hf = np.array([p.vertices[:] for p in head.data.polygons])
     dr = Dresser(cat, spec, (HV, hf), (BV, bf)); dr.face()
     for a in spec.get("acc", []): getattr(dr, "a_" + a[0])(**(a[1] if len(a) > 1 else {}))
     arm = rig(cat, dr.extra); nb, wb = cat.weights(BV); nh, wh = cat.head_weights(HV); skin(body, nb, wb, arm); skin(head, nh, wh, arm); body.modifiers.clear(); head.modifiers.clear()

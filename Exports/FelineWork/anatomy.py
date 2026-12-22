@@ -58,6 +58,7 @@ TAILS = {   # path offsets from the tail root (y, z), in studs
     "upright": [(0, 0), (-.30, 1.35), (.45, 2.55), (1.95, 3.05), (3.45, 2.85), (4.65, 2.30)],
     "perky": [(0, 0), (-.75, 1.30), (-.45, 2.60), (.85, 3.35), (2.25, 3.25), (3.40, 2.75)],
     "curl": [(0, 0), (-.9, 2.1), (-.9, 4.1), (.5, 5.7), (2.7, 6.2), (4.4, 5.5)],
+    "plume": [(0, 0), (.30, 1.15), (1.05, 2.15), (2.45, 2.75), (4.05, 2.85), (5.35, 3.25)],      # held high like a feather (Screenshots/clover_long_haired_sheet.webp)
     "up":   [(0, 0), (.1, 2.0), (1.7, 3.5), (3.9, 4.0), (6.0, 3.6), (7.6, 2.9)],
     "low":  [(0, 0), (-1.6, 1.8), (-3.3, 3.2), (-4.3, 5.0), (-4.0, 6.9), (-2.7, 8.1)],
     "scorpion": [(0, 0), (.6, 2.2), (2.8, 3.6), (5.4, 3.4), (7.2, 1.6), (7.7, -.8)],
@@ -236,7 +237,7 @@ class Cat:
     def longbody(s):
         """The long coat on the body: the ruff runs from under the head down onto the shoulders and the chest; breeches behind the thighs."""
         M, h, H, hy, zf, zb = s.a["long"], s.hs, s.H, s.hy, s.zf, s.zb; Q = hy / 7.8; r = random.Random(4); E = lambda c, q: Ell(tuple(A(*c)), tuple(2 * A(*q)))
-        sh = [(E((0, hy + .75 * Q, zf - .35 * Q), ((1.75 + .85 * M) * Q, (2.05 + .75 * M) * Q, (1.35 + .75 * M) * Q)), 0), (Cone((0, H[1] - 2.25 * h, H[2] + 1.1 * h), (0, hy + .62 * Q, zf + (1.2 + 1.6 * M) * Q), (1.15 + .50 * M) * h, 1.22 * Q), 1.2)]
+        sh = [(E((0, hy + .75 * Q, zf - .35 * Q), ((1.75 + .85 * M) * Q, (2.05 + .75 * M) * Q, (1.35 + .75 * M) * Q)), 0), (Cone((0, H[1] - 2.25 * h, H[2] + 1.1 * h), (0, hy + .62 * Q, zf + (1.2 + 1.6 * M) * Q), (1.15 + .50 * M) * h, 1.22 * Q), 1.2)] if M > .6 else [(E((0, hy + .75 * Q, zf - .35 * Q), ((1.75 + .85 * M) * Q, (2.05 + .75 * M) * Q, (1.35 + .75 * M) * Q)), 0), (Cone((0, H[1] - 1.35 * h, H[2] + 1.35 * h), (0, hy + .70 * Q, zf + 2.3 * Q), 1.25 * h, 1.05 * Q), 1.4)]
         if M > .6: sh += [(E((sx * 1.10 * Q, hy + .75 * Q, zf + .75 * Q), ((1.05 + .60 * M) * Q, (1.55 + .65 * M) * Q, (1.35 + .65 * M) * Q)), 1.1) for sx in (1, -1)]
         F = Flow(sh, H + A(0, -.6, .9) * h, (0, 1, .15), 15, (.08 + .05 * M) * Q, 1); big = M > .6; keep = (lambda p: p[1] < H[1] - 1.7 * h) if big else (lambda p: p[2] < zf - .1 * Q and p[1] < H[1] - 2.0 * h)
         o = [(F, .6)]

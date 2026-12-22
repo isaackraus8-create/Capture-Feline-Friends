@@ -1,0 +1,44 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\sdf.py:76: RuntimeWarning: invalid value encountered in sqrt
+  out = (np.sqrt(x2 * a2 * il2) + y * rr) * il2 - self.ra
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:41: RuntimeWarning: invalid value encountered in divide
+  u, w, nn = n[i], None, n[i]; t = np.cross(nn, (0, 1, 0) if abs(nn[1]) < .9 else (1, 0, 0)); t /= np.linalg.norm(t); b = np.cross(nn, t); D = d0[:, :1] * t + d0[:, 1:2] * b + d0[:, 2:] * nn; o = Vector(v[i] + nn * .06); s = 0
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:115: RuntimeWarning: invalid value encountered in divide
+  q = (V[:nV] - cat.H) / cat.hs; o = q / A(1.9, 1.9, 2.1) ** 2; o /= np.linalg.norm(o, axis=1)[:, None]; k = (hm[:nV] * nss(-.6, .5, q[:, 2]) * nss(1.5, .9, q[:, 1]) * .6)[:, None]; n_ = N[:nV] * (1 - k) + o * k; N[:nV] = n_ / np.linalg.norm(n_, axis=1)[:, None]
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:76: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+TUFTS 13
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:35:02 | INFO: Starting glTF 2.0 export
+00:35:02 | INFO: Extracting primitive: Acc
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: Cloth
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: Eye
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: EyeClosed
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: EyeHappy
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: EyeWide
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: FurToy
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: Gem
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: LidAngry
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: LidHalf
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: Metal
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: MouthOpen
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Extracting primitive: Trim
+00:35:02 | INFO: Primitives created: 1
+00:35:02 | INFO: Finished glTF 2.0 export in 0.15856242179870605 s
+
+BUILT EternalMonarch tris 29900 parts {'Eye': 1264, 'Trim': 1276, 'EyeClosed': 416, 'LidAngry': 392, 'LidHalf': 392, 'EyeHappy': 400, 'EyeWide': 240, 'MouthOpen': 428, 'Metal': 1812, 'Gem': 718, 'Acc': 3592, 'Cloth': 880} | sculpt 71 dress 12 skin 9 total 93s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

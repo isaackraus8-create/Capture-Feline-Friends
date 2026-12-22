@@ -1,0 +1,38 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:76: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+TUFTS 21
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:56:01 | INFO: Starting glTF 2.0 export
+00:56:01 | INFO: Extracting primitive: Acc
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: Eye
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: EyeClosed
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: EyeHappy
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: EyeWide
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: FurToy
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: Gem
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: LidAngry
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: LidHalf
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: Metal
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: MouthOpen
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: MouthSnarl
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Extracting primitive: Trim
+00:56:01 | INFO: Primitives created: 1
+00:56:01 | INFO: Finished glTF 2.0 export in 0.20518827438354492 s
+
+BUILT Mother_SunnyDesert tris 26167 parts {'Eye': 1264, 'Trim': 1276, 'EyeClosed': 416, 'LidAngry': 392, 'LidHalf': 392, 'EyeHappy': 400, 'EyeWide': 240, 'MouthOpen': 428, 'MouthSnarl': 578, 'Acc': 1344, 'Metal': 1212, 'Gem': 22} | sculpt 36 dress 6 skin 13 total 55s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

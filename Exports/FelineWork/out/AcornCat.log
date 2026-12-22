@@ -1,0 +1,2 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\sdf.py:76: RuntimeWarning: invalid value encountered in sqrt
+  out = (np.sqrt(x2 * a2 * il2) + y * rr) * il2 - self.ra

@@ -1,0 +1,27 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+22:05:16 | INFO: Starting glTF 2.0 export
+22:05:16 | INFO: Extracting primitive: Cloth
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: Eye
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: EyeClosed
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: FurToy
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: Gem
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: Glow
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: Metal
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Extracting primitive: Trim
+22:05:16 | INFO: Primitives created: 1
+22:05:16 | INFO: Finished glTF 2.0 export in 0.10210752487182617 s
+
+BUILT QueenCelestia tris 17630 parts {'Eye': 640, 'Trim': 802, 'EyeClosed': 384, 'Metal': 1610, 'Gem': 3154, 'Cloth': 880, 'Glow': 260} | sculpt 23 dress 5 skin 7 total 36s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

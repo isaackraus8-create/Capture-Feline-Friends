@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py", line 150, in <module>
+    try: build(c)
+         ~~~~~^^^
+  File "C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py", line 90, in build
+    t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); spec = cats.CATS[cid]; cat = Cat(spec["shape"])
+                                                                               ~~~~~~~~~^^^^^
+KeyError: 'packtest'
+FAILED packtest
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

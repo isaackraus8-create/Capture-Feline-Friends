@@ -1,0 +1,3 @@
+# look.sh ids... : build, then heads (z1), eyes shut (z2) and side views (p1), all at once. The first ids are compared with the reference when they have one
+[ -z "$NB" ] && EX=--norender bash run.sh 3 "$@"; B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"; [ -z "$NOREF" ] && export REF="C:/Users/pinky/.claude/projects/C--Users-pinky-OneDrive-Documents-GitHub-Capture-Feline-Friends/635cb515-3fb9-4646-a8dd-17047bdb5d88/tool-results/image-1b9acbd5baf23b49ebe07229c8aba6cde407ac9029bcbbd1ed4f9645263b4dfd.webp"
+(DIST=1.3 BACK=.1 "$B" -b -P eyeview.py -- renders/z1.png "$@" 2>&1 | grep Error) & (SHUT=1 DIST=1.3 BACK=.1 "$B" -b -P eyeview.py -- renders/z2.png $1 $2 2>&1 | grep Error) & ("$B" -b -P profile.py -- renders/p1.png "$@" 2>&1 | grep Error) & wait

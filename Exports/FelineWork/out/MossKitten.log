@@ -1,0 +1,23 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\sdf.py:76: RuntimeWarning: invalid value encountered in sqrt
+  out = (np.sqrt(x2 * a2 * il2) + y * rr) * il2 - self.ra
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+21:58:29 | INFO: Starting glTF 2.0 export
+21:58:29 | INFO: Extracting primitive: Acc
+21:58:29 | INFO: Primitives created: 1
+21:58:29 | INFO: Extracting primitive: Eye
+21:58:29 | INFO: Primitives created: 1
+21:58:29 | INFO: Extracting primitive: EyeClosed
+21:58:29 | INFO: Primitives created: 1
+21:58:29 | INFO: Extracting primitive: FurToy
+21:58:29 | INFO: Primitives created: 1
+21:58:29 | INFO: Extracting primitive: Trim
+21:58:29 | INFO: Primitives created: 1
+21:58:29 | INFO: Finished glTF 2.0 export in 0.08016157150268555 s
+
+BUILT MossKitten tris 12678 parts {'Eye': 640, 'Trim': 802, 'EyeClosed': 384, 'Acc': 952} | sculpt 24 dress 4 skin 8 total 37s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

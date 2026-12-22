@@ -1,0 +1,23 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+22:05:30 | INFO: Starting glTF 2.0 export
+22:05:30 | INFO: Extracting primitive: Eye
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Extracting primitive: EyeClosed
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Extracting primitive: FurToy
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Extracting primitive: Gem
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Extracting primitive: Metal
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Extracting primitive: Trim
+22:05:30 | INFO: Primitives created: 1
+22:05:30 | INFO: Finished glTF 2.0 export in 0.07783246040344238 s
+
+BUILT PearlCat tris 15054 parts {'Eye': 640, 'Trim': 802, 'EyeClosed': 384, 'Gem': 3002, 'Metal': 326} | sculpt 34 dress 5 skin 9 total 48s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,21 @@
+01:02:45 | INFO: Data are loaded, start creating Blender stuff
+01:02:45 | INFO: Blender create Mesh node Acc
+01:02:45 | INFO: Blender create Mesh node Eye
+01:02:45 | INFO: Blender create Mesh node EyeClosed
+01:02:45 | INFO: Blender create Mesh node EyeHappy
+01:02:45 | INFO: Blender create Mesh node EyeWide
+01:02:45 | INFO: Blender create Mesh node FurToy
+01:02:45 | INFO: Blender create Mesh node LidAngry
+01:02:45 | INFO: Blender create Mesh node LidHalf
+01:02:45 | INFO: Blender create Mesh node MouthOpen
+01:02:45 | INFO: Blender create Mesh node Trim
+01:02:45 | INFO: glTF import finished in 0.24s
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\strip.py:14: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.render.engine="BLENDER_EEVEE"; sc.view_settings.view_transform="Standard"; w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; b=w.node_tree.nodes["Background"].inputs; b[0].default_value=(.44,.43,.45,1); b[1].default_value=1.0
+00:08.500  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\s_TidepoolCat.png_t0.png'
+00:12.641  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\s_TidepoolCat.png_t40.png'
+00:15.703  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\s_TidepoolCat.png_t90.png'
+00:18.563  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\s_TidepoolCat.png_t215.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,36 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\sdf.py:76: RuntimeWarning: invalid value encountered in sqrt
+  out = (np.sqrt(x2 * a2 * il2) + y * rr) * il2 - self.ra
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:76: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+TUFTS 18
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+01:04:29 | INFO: Starting glTF 2.0 export
+01:04:29 | INFO: Extracting primitive: Acc
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: Eye
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: EyeClosed
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: EyeHappy
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: EyeWide
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: FurToy
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: Glow
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: LidAngry
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: LidHalf
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: MouthOpen
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Extracting primitive: Trim
+01:04:29 | INFO: Primitives created: 1
+01:04:29 | INFO: Finished glTF 2.0 export in 0.1615285873413086 s
+
+BUILT JellyfishCat tris 25749 parts {'Eye': 1264, 'Trim': 1276, 'EyeClosed': 416, 'LidAngry': 392, 'LidHalf': 392, 'EyeHappy': 400, 'EyeWide': 240, 'MouthOpen': 428, 'Acc': 1310, 'Glow': 1466} | sculpt 33 dress 7 skin 15 total 56s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

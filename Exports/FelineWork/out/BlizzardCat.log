@@ -1,0 +1,29 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+21:20:44 | INFO: Starting glTF 2.0 export
+21:20:44 | INFO: Extracting primitive: Acc
+21:20:44 | INFO: Primitives created: 1
+21:20:44 | INFO: Extracting primitive: Eye
+21:20:44 | INFO: Primitives created: 1
+21:20:44 | INFO: Extracting primitive: EyeClosed
+21:20:44 | INFO: Primitives created: 1
+21:20:44 | INFO: Extracting primitive: FurToy
+21:20:44 | INFO: Primitives created: 1
+21:20:44 | INFO: Extracting primitive: Trim
+21:20:44 | INFO: Primitives created: 1
+21:20:44 | INFO: Finished glTF 2.0 export in 0.07621383666992188 s
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:135: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 16; sc.view_settings.view_transform = "Standard"; w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.60, .62, .70, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:141: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  g = bpy.data.meshes.new("g"); g.from_pydata([(-900, -900, 0), (900, -900, 0), (900, 900, 0), (-900, 900, 0)], [], [(0, 1, 2, 3)]); go = bpy.data.objects.new("g", g); sc.collection.objects.link(go); gm = bpy.data.materials.new("g"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.10, .11, .16, 1); gm.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0; g.materials.append(gm)
+00:49.094  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_BlizzardCat_front.png'
+00:49.844  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_BlizzardCat_side.png'
+00:50.453  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_BlizzardCat_back.png'
+00:50.985  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_BlizzardCat_face.png'
+
+BUILT BlizzardCat tris 12186 parts {'Eye': 688, 'Trim': 626, 'EyeClosed': 48, 'Acc': 1424} | sculpt 28 dress 6 skin 12 total 49s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

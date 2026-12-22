@@ -1,0 +1,27 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+21:38:22 | INFO: Starting glTF 2.0 export
+21:38:22 | INFO: Extracting primitive: Acc
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: Eye
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: EyeClosed
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: FurToy
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: Gem
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: Glow
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: Metal
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Extracting primitive: Trim
+21:38:22 | INFO: Primitives created: 1
+21:38:22 | INFO: Finished glTF 2.0 export in 0.08181953430175781 s
+
+BUILT SunAngel tris 14614 parts {'Eye': 688, 'Trim': 626, 'EyeClosed': 48, 'Acc': 3472, 'Glow': 336, 'Gem': 22, 'Metal': 22} | sculpt 16 dress 5 skin 8 total 30s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

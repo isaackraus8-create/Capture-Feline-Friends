@@ -1,0 +1,33 @@
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+21:16:05 | INFO: Starting glTF 2.0 export
+21:16:05 | INFO: Extracting primitive: Acc
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: Eye
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: EyeClosed
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: FurToy
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: Gem
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: Metal
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Extracting primitive: Trim
+21:16:05 | INFO: Primitives created: 1
+21:16:05 | INFO: Finished glTF 2.0 export in 0.08903741836547852 s
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:135: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 16; sc.view_settings.view_transform = "Standard"; w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.60, .62, .70, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
+C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\build.py:141: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  g = bpy.data.meshes.new("g"); g.from_pydata([(-900, -900, 0), (900, -900, 0), (900, 900, 0), (-900, 900, 0)], [], [(0, 1, 2, 3)]); go = bpy.data.objects.new("g", g); sc.collection.objects.link(go); gm = bpy.data.materials.new("g"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.10, .11, .16, 1); gm.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0; g.materials.append(gm)
+00:28.438  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_ImperialCat_front.png'
+00:29.203  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_ImperialCat_side.png'
+00:29.953  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_ImperialCat_back.png'
+00:30.531  render           | Saved: 'C:\Users\pinky\OneDrive\Documents\GitHub\Capture-Feline-Friends\Exports\FelineWork\renders\_ImperialCat_face.png'
+
+BUILT ImperialCat tris 13558 parts {'Eye': 688, 'Trim': 626, 'EyeClosed': 48, 'Metal': 1574, 'Gem': 622, 'Acc': 600} | sculpt 13 dress 5 skin 7 total 28s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

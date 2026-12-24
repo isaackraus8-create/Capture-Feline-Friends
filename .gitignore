@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.blend1
+*.npy
+*.log
+*.exe
+Exports/*/renders/
+Exports/ToonCats/out/*/
+Exports/Promo/rec/
+Exports/Promo/clips/
+Previews/*.mp4
+Previews/Old*/

@@ -9,7 +9,7 @@ from anatomy import Cat, A, unit, nss
 from coat import Coat
 from parts import Dresser
 import eyes, faces, tufts
-import cats
+import cats, parts
 HERE = os.path.dirname(os.path.abspath(__file__)); args = sys.argv[sys.argv.index("--") + 1:]
 DRAFT = "--draft" in args; IDS = [a for a in args if not a.startswith("--")]
 B = lambda v: np.asarray(v)[..., [0, 2, 1]] * .1                 # studs -> Blender units (a mirror: faces are flipped to match)
@@ -96,6 +96,7 @@ def skin(o, names, W, arm):
         for val in np.unique(q): g.add(k[q == val].tolist(), float(val), "REPLACE")
     o.parent = arm; m = o.modifiers.new("Armature", "ARMATURE"); m.object = arm
 
+ROOTED = ("Forearm", "Shin", "Hock", "UpperArm", "Thigh", "Neck", "Chest")
 def build(cid):
     t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); spec = cats.CATS[cid]; cat = Cat(faces.shape(cid, spec["shape"])); cat.id = cid; cat.collared = any(a[0] in ("collar", "scarf") for a in spec.get("acc", []))
     # (the sculpts are kept in cache/ under a key made of everything they depend on, so changing only locks or colours is quick)
@@ -106,7 +107,8 @@ def build(cid):
     t1 = time.time()
     big = spec.get("detail", 1.0); body = toy("Body", bv, bq, int((5400 if cat.a.get('long', 0) > .6 else 4600 if cat.a.get('long', 0) > 0 else 9600 if cat.a["tufts"] > 0 else 5200) * big)); head = toy("Head", hv, hq, int((5200 if cat.a.get('long', 0) > .6 else 5000 if cat.a.get('long', 0) > 0 else 8300 if cat.a["tufts"] > 0 else 4700) * big)); BV, BN = arr(body); HV, HN = arr(head); bf = np.array([p.vertices[:] for p in body.data.polygons]); hf = np.array([p.vertices[:] for p in head.data.polygons])
     dr = Dresser(cat, spec, (HV, hf), (BV, bf)); dr.face()
-    for a in spec.get("acc", []): getattr(dr, "a_" + a[0])(**(a[1] if len(a) > 1 else {}))
+    for a in spec.get("acc", []): parts.Buf.now = a[0] in ("collar", "scarf", "usekh", "armor"); getattr(dr, "a_" + a[0])(**(a[1] if len(a) > 1 else {}))
+    parts.Buf.now = False
     arm = rig(cat, dr.extra); nb, wb = cat.weights(BV); nh, wh = cat.head_weights(HV); skin(body, nb, wb, arm); skin(head, nh, wh, arm); body.modifiers.clear(); head.modifiers.clear()
     nB = len(BV); active(body); head.select_set(True); body.select_set(True); bpy.ops.object.join(); fur = body; fur.name = fur.data.name = "FurToy"; V, N = arr(fur); hm = np.arange(len(V)) >= nB; t2 = time.time()
     fa = np.array([p.vertices[:] for p in fur.data.polygons]); tree = BVHTree.FromPolygons([Vector(v) for v in V], fa.tolist()); ao = occlusion(V, N, tree)
@@ -130,13 +132,20 @@ def build(cid):
         v, f, c = buf.get(); o = tomesh(name, v, f, True); at = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); at.data.foreach_set("color", np.concatenate([np.clip(c, 0, 1), np.ones((len(c), 1))], 1).astype(np.float32).ravel())
         for p in o.data.polygons: p.use_smooth = name not in ("Gem",)
         o.data.materials.append(material(name)); names, k = {}, 0
-        for n, w in buf.w:
+        for len_i, (n, w) in enumerate(buf.w):
             if isinstance(w, str):                                # moves like the fur under it ('body1': as one solid piece)
                 q = v[k:k + n]; q = np.tile(q[:1], (n, 1)) if False else q; nn, ww = cat.weights(q); ww = np.tile(ww[:, :1] * 0 + ww.mean(1, keepdims=True), (1, n)) if w == "body1" else ww
                 for a, b in zip(nn, ww):
                     if b.max() > .005: names.setdefault(a, np.zeros(len(v)))[k:k + n] = b
             else:
-                for a, b in w.items(): names.setdefault(a, np.zeros(len(v)))[k:k + n] = b
+                near = None
+                # a piece growing out of the coat (leg crystals, pearls) is held by the very same bones as the fur at its root, as one solid
+                # piece: tied to one bone it stayed behind in the air when the leg folded to sit (owner report 2026-12-22)
+                if any(a.startswith(ROOTED) for a in w) and (any(a.startswith(ROOTED[:5]) for a in w) or np.ptp(v[k:k + n], axis=0).max() < 3) and not buf.held[len_i]:
+                    q = v[k:k + n]; hit = [dr.bb.find_nearest(Vector(x)) for x in q]; d = np.array([h[3] for h in hit]); i = np.argsort(d)[:max(3, n // 5)]
+                    if d.min() < 1.2: nn, ww = cat.weights(np.array([hit[t][0][:] for t in i])); near = dict(zip(nn, ww.mean(1)))
+                for a, b in (near or w).items():
+                    if b > .005: names.setdefault(a, np.zeros(len(v)))[k:k + n] = b
             k += n
         W = np.stack(list(names.values())); od = np.argsort(-W, axis=0)[4:]; np.put_along_axis(W, od, 0, axis=0); W /= np.maximum(W.sum(0), 1e-9); skin(o, list(names), W, arm); objs.append(o); info["parts"][name] = len(f); info["tris"] += len(f)
     # numbers for the game: where the body touches the ground when it sits or lies, and the neck's radius for collars

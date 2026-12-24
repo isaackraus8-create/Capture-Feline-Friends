@@ -9,7 +9,8 @@ from coat import rgb
 
 class Buf:
     """One mesh: vertices, triangles, vertex colours and skin weights ({bone: weight} or 'body' = like the fur)."""
-    def __init__(s): s.v, s.f, s.c, s.w, s.n = [], [], [], [], 0
+    now = False                                                  # True while a collar or armour is made: its pieces stay together
+    def __init__(s): s.v, s.f, s.c, s.w, s.n, s.held = [], [], [], [], 0, []
     def add(s, v, f, col, w, flat=False, out=None):
         v = np.array(v, float); f = [t for q in f for t in ((q[0], q[i], q[i + 1]) for i in range(1, len(q) - 1))]; f = np.array(f, int)
         col = np.array(col, float); col = np.tile(col, (len(v), 1)) if col.ndim == 1 else col
@@ -21,7 +22,7 @@ class Buf:
             elif np.einsum('ij,ij->', nr, d) < 0: f = f[:, ::-1]; nr = -nr
         if flat:                                                 # facets: every triangle gets its own corners, shaded a little by direction
             nn = nr / np.linalg.norm(nr, axis=1)[:, None]; k = 1 + .26 * (nn @ unit((.35, .8, -.45))) ; cc = col[f] * k[:, None, None]; v = v[f].reshape(-1, 3); col = np.clip(cc.reshape(-1, 3), 0, 1); f = np.arange(len(v)).reshape(-1, 3)
-        s.v.append(v); s.f.append(f + s.n); s.c.append(col); s.w.append((len(v), w)); s.n += len(v)
+        s.v.append(v); s.f.append(f + s.n); s.c.append(col); s.w.append((len(v), w)); s.held.append(Buf.now); s.n += len(v)
     def get(s): return np.concatenate(s.v), np.concatenate(s.f), np.concatenate(s.c)
 
 def basis(d, up=(0, 1, 0)):

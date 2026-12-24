@@ -1,0 +1,64 @@
+# The 15 cats and the Mother Cat of Neon Tokyo (owner request 2026-12-23): lucky cats, street food, paper lanterns, neon, anime and folklore.
+# Zone "Tokyo", after the Galaxy. Same form as variety2.py; accessories in acc6.py (some in acc5.py). Imported by toon.py.
+import cats, faces
+from cats import cat as cat_, S, ADT, MAJ, APX, MOM
+F = faces.F; NAMES = {}; GOLD = "f2c14e"
+B = lambda c, **k: ("belly", c, k); M = lambda c, **k: ("muzzle", c, k); BK = lambda c, **k: ("back", c, k); TT = lambda c, at=.82, **k: ("tailtip", c, dict(at=at, **k)); SO = lambda c, y=1.7: ("socks", c, dict(y=y))
+def new(id, name, shape, face, base, coat, acc, **kw): NAMES[id] = name; cat_(id, shape, base, coat, acc, **kw); faces.FACE[id] = face
+# ------------------------------------------------------------------ Legendary
+new("FortuneCat", "Lucky Fortune Cat", S(ADT, girth=1.12, leg=.86, headw=1.14, cheek=1.2, ear=.94, earround=.2, tail="bob", taill=.85, tailw=1.3, tailend="pom", fluff=.4), F("round", smile=.9, eyetilt=.04, muzzle=.85), "fffaf2",
+    [("patches", "f08a2c", dict(f=.40, at=.60, seed=9)), ("patches", "3a2c30", dict(f=.42, at=.66, seed=33)), M("ffffff"), ("cheekspot", "ff9aa0", {}), ("earback", "f08a2c", dict(frm=.3)), SO("ffffff", 1.6)],
+    [("bellcollar", dict(z=1.25)), ("koban", dict(z=1.6)), ("flowerear", dict(side=1, r=.8, col="ff7a9a", leaves=2))], eye=("c8861a", "ffe9a0"), pupil=.46, nose="ff7a8a", inner="ff8a7a")
+new("MatchaCat", "Matcha Latte Cat", S(ADT, girth=1.02, leg=.92, headw=1.08, ear=.90, earround=.4, tail="curl", taill=1.05, tailw=1.3, fluff=.6), F("fold", smile=.6, eyetilt=.0), "a8cf72",
+    [BK("7fb04e"), ("waves", "f4fbe0", dict(n=4, w=.24, amp=1.4, op=.9)), B("fbfdee"), M("fbfdee"), ("bib", "fbfdee", {}), ("brow", "4f8a3a", dict(kind="leaf", size=.60)), SO("fbfdee", 1.5), TT("fbfdee", .78), ("eartip", "5f9440", {})],
+    [("teabowl", {}), ("leafpair", {}), ("collar", dict(col="7a4a32", h=.40, pend="drop", pcol="a8e06a", psize=1.4))], eye=("7a5a2a", "e8d88a"), pupil=.46, nose="8a6a4a", inner="d8c088", innerfur="f4f8dc")
+# ------------------------------------------------------------------ Mythic
+new("MochiCat", "Squishy Mochi Cat", S(MAJ, girth=1.24, leg=.68, limb=1.10, headw=1.26, cheek=1.35, ear=.70, earround=1, tail="bob", taill=.7, tailw=1.5, tailend="pom", fluff=.3), F("round", muzzle=.62, smile=.8, eyex=1.08, eyetilt=-.02), "fff4f4",
+    [("back", "ffd0de", {}), ("speckle", "ffffff", dict(f=2.2, at=.76)), B("ffffff"), M("ffffff"), ("cheekspot", "ff9ab8", {}), SO("ffffff", 1.0), ("brow", "ff9ab8", dict(kind="flower", size=.42))],
+    [("mochihat", {}), ("dango", {}), ("collar", dict(col="7fb86a", h=.36, pend="flower", pcol="ff9ac0", psize=1.3))], eye=("8a4a5a", "ffd0dc"), pupil=.58, nose="ff8aa0", inner="ffa8c0")
+new("RamenCat", "Midnight Ramen Cat", S(MAJ, girth=1.10, leg=.94, limb=1.04, headw=1.10, cheek=1.1, ear=.92, earround=.3, tail="up", taill=1.1, tailw=1.0, fluff=.45), F("round", smile=.8, eyetilt=.08), "f4d08a",
+    [BK("e0a04a"), ("waves", "fff0c0", dict(n=7, w=.30, amp=.8)), B("fff6e0"), M("fff6e0"), ("facelines", "c8783a", {}), ("rings", "c8783a", dict(n=6, w=.36)), SO("c8343a", 1.2), ("cheekspot", "ff9a7a", {})],
+    [("ramenbowl", dict(z=1.35)), ("scarf", dict(col="24346a", tails=1, stripes="fff4e0")), ("earring", dict(side=-1, gem="ff6a9a"))], eye=("a85a1c", "ffe0a0"), pupil=.44, nose="b85a4a")
+new("ChochinCat", "Paper Lantern Cat", S(MAJ, girth=1.14, leg=.98, headw=1.08, ear=.96, earround=.1, tail="up", taill=1.2, tailw=.72, fluff=.2), F("pixie", eyetilt=.20, smile=.5), "ff5a3a",
+    [("bands", "c82a28", dict(n=11, w=.36)), B("ffb06a", op=.8), M("fff0d0"), ("points", "2e1a24", dict(op=.95)), SO("2e1a24", 1.7), ("rings", "2e1a24", dict(n=5, w=.30)), ("brow", "ffe08a", dict(kind="sun", size=.55)), TT("2e1a24", .86)],
+    [("lanternhat", {}), ("lanterntail", {}), ("lanternorbit", dict(n=3)), ("collar", dict(col="2e1a24", h=.42, edge=GOLD, pend="bell"))], eye=("ffc43a", "fff8c8"), pupil=.34, nose="4a1c1c", inner="ffb06a", whisker="ffe8c0")
+new("KoiCat", "Koi Fish Cat", S(MAJ, girth=.98, leg=.90, length=1.10, headw=1.04, ear=.88, earround=.3, tail="low", taill=1.15, tailw=.95, fluff=.15), F("wedge", muzzle=.85, smile=.6, eyex=1.05), "fffaf4",
+    [("scales", "f0e0d8", dict(op=.6)), ("patches", ["ff5a24", "ff7a2a", "2a2230"], dict(f=.36, at=.55, seed=21)), B("ffffff"), M("ffffff"), SO("ffffff", 1.3), ("brow", "ff4a20", dict(kind="dot", size=.62)), TT("ff6a2a", .80)],
+    [("koifins", {}), ("barbels", {}), ("lilypad", {})], eye=("2a7ad0", "d0f0ff"), pupil=.36, nose="ff8a6a", inner="ffb0a0")
+# ------------------------------------------------------------------ Cosmic
+new("NeonCat", "Neon City Cat", S(MAJ, girth=.94, leg=1.10, limb=.96, headw=1.02, ear=1.16, earround=0, tail="up", taill=1.3, tailw=.78, fluff=.15), F("oriental", eyetilt=.30, eye=1.06) if "oriental" in faces.T else F("wedge", eyetilt=.30, eye=1.06), "221a3a",
+    [BK("181230"), ("seams", "3fe8ff", dict(w=.05)), ("facelines", "ff4ab8", dict(w=1.1)), ("rings", "ff4ab8", dict(n=5, w=.16)), M("3a2f5c"), ("earback", "ff4ab8", dict(frm=.55)), ("socks", "3fe8ff", dict(y=.9)), TT("3fe8ff", .90)],
+    [("neonsign", dict(z=1.25)), ("neontubes", {}), ("headset", dict(col="2a2440", col2="ff4ab8")), ("visor", {})], eye=("3fe8ff", "ffffff"), pupil=.26, nose="ff4ab8", inner="ff4ab8", innerfur="ff9ad8", whisker="8ff4ff")
+new("AnimeCat", "Anime Star Cat", S(MAJ, girth=.88, leg=1.02, limb=.90, headw=1.12, cheek=1.1, ear=1.08, earround=0, tail="curl", taill=1.3, tailw=1.2, tailend="plume", fluff=.6), F("pixie", eye=1.30, eyeh=1.2, eyetilt=.06, smile=.7, muzzle=.62, eround=1.0), "fff2f8",
+    [BK("ffd8ec"), M("ffffff"), B("ffffff"), ("cheekspot", "ff8ab0", {}), ("motif", "ffd23a", dict(kind="star", at=((.86, .62), (.62, .44, .6)), size=.8)), TT("ff8ac8", .60), SO("4a68e0", 1.8)],
+    [("animehair", {}), ("sailor", {})], eye=("5a4af0", "ff9af0"), pupil=.44, nose="ff8aa8", inner="ffa0c8", lash=1.3)
+new("OniCat", "Festival Oni Cat", S(MAJ, girth=1.14, chest=1.16, limb=1.16, paw=1.18, leg=.98, headw=1.12, cheek=1.1, ear=.84, earround=.2, tail="curl", taill=1.1, tailw=1.1, tailend="tuft", fluff=.5), F("bengal", eyetilt=.32, jaw=1.3, smile=.5), "e04a3a",
+    [BK("b02c2c"), ("belly", "ffb49a", {}), M("ffc8b0"), ("facelines", "ffe08a", dict(w=1.2)), ("tabby", "8a1c28", dict(n=5, w=.26)), SO("5a1a28", 1.4), TT("2a1c2a", .74), ("eyerim", "ffe08a", dict(op=.8))],
+    [("onihorns", {}), ("tigerwrap", {}), ("kanabo", dict(z=1.4)), ("fangs", dict(L=.9)), ("anklets", dict(col=GOLD, h=.40))], eye=("ffd02a", "fffbd0"), pupil=.30, nose="6a1c20", inner="ff9a7a", whisker="ffe0c0")
+new("KappaCat", "River Kappa Cat", S(MAJ, girth=1.06, leg=.82, limb=1.02, paw=1.30, headw=1.14, ear=.66, earround=.9, tail="low", taill=.9, tailw=.9, fluff=.15), F("round", muzzle=.80, smile=.95, eyex=1.10, eyetilt=.02), "6cc47a",
+    [BK("479a5e"), ("scales", "8fdc92", dict(op=.6)), ("belly", "f4f0b8", dict(w=1.3)), M("fff0a0"), ("spots", "3a8a54", dict(n=50, r=.24)), SO("ffb84a", .9), ("rings", "479a5e", dict(n=5, w=.34))],
+    [("kappadish", {}), ("domeshell", dict(col="3f7a4a", seam="a8e07a", rim="d8c06a", glow=False)), ("tailleaf", dict(col="4fae5a", z=.9))], eye=("e8a01c", "fff4b0"), pupil=.42, nose="c89a3a", inner="b8e8a0")
+# ------------------------------------------------------------------ Secret
+new("NekomataCat", "Ghostfire Nekomata", S(APX, girth=.92, leg=1.10, chest=1.06, waist=.84, headw=1.0, ear=1.24, earround=0, tuft=.6, tail="up", taill=1.5, tailw=.90, fluff=.4), F("wedge", eyetilt=.48, eye=1.06), "2a2238",
+    [BK("1c1628"), ("motif", "7a5aff", dict(kind="flame", at=((.80, .60, 1.1), (.22, .62, .9)), size=1.0)), ("bib", "e8dcff", {}), M("e8dcff"), ("tears", "d83a5a", {}), ("brow", "7affff", dict(kind="flame", size=.58)), SO("4a3a8a", 1.8), TT("7a5aff", .70), ("earback", "7a5aff", dict(frm=.5))],
+    [("extratails", dict(n=1, col="2a2238", tip="7a5aff", glow="6af0ff", spread=1.7)), ("tailball", dict(col="6af0ff", r=.6)), ("wisps", dict(cols=("6af0ff", "9a7aff"), core="ffffff", n=5, r=6.6, z=.90)), ("shimenawa", dict(col="c83a4a")), ("fangs", dict(L=1.0))], eye=("ffd23a", "fffbd0"), pupil=.12, nose="1c1628", inner="8a5ac8", innerfur="c8a8f0", whisker="e8dcff")
+new("StormDragonCat", "Storm Dragon Cat", S(APX, girth=.98, leg=.98, chest=1.14, length=1.10, headw=1.04, neck=1.08, ear=.84, earround=0, tail="curl", taill=1.65, tailw=1.0, fluff=.2), F("panther", eyetilt=.46, jaw=1.3), "2f7ab8",
+    [BK("1c4a8a"), ("scales", "6ad0e8", dict(op=.8)), ("belly", "fff0c0", {}), M("d8f4ff"), ("rings", "1c4a8a", dict(n=8, w=.3)), SO("f2c14e", .9), ("eyerim", "9af0ff", dict(op=.8)), TT("bff8ff", .82)],
+    [("antlers", dict(col="c8903a", tip="ffe9a8", z=.95, mat="Metal", out=.8)), ("mane2", {}), ("barbels", dict(col="ffd86a", tip="fff8e0", L=3.0, z=1.15)), ("dragonpearl", dict(col="7ae8ff")), ("tailruff", dict(kind="flame", col="8fe8ff", col2="ffffff", n=3, L=1.7, W=.46, frm=.74)), ("fangs", dict(L=1.1))], eye=("ffd84a", "ffffe0"), pupil=.12, nose="16365e", inner="8ad8f0", whisker="fff0c0")
+# ------------------------------------------------------------------ Eternal
+new("EternalKitsune", "Eternal Kitsune Cat", S(APX, girth=.90, leg=1.12, chest=1.08, waist=.84, headw=.98, ear=1.42, earround=0, earw=1.06, tail="up", taill=1.55, tailw=1.25, tailend="plume", fluff=.6), F("wedge", muzzle=1.05, eyetilt=.50, smile=.4), "fffaf4",
+    [BK("fff0e4"), ("eartip", "e83a3a", {}), M("ffffff"), ("tears", "e83a3a", {}), ("facelines", "e83a3a", dict(w=1.1)), ("brow", "e83a3a", dict(kind="flame", size=.62)), SO("e8483a", 1.7), TT("ff5a3a", .72), ("motif", "f2b84a", dict(kind="spiral", at=((.84, .62, 1.0),), size=1.0)), ("bib", "ffffff", {})],
+    [("extratails", dict(n=8, col="fff6ee", tip="ff5a3a", spread=.92, z=.92)), ("mask", dict(side=1, z=1.0)), ("shimenawa", {}), ("wisps", dict(cols=("ff7a2a", "ffb03a"), core="fff8d0", n=4, r=7.0, z=.80)), ("anklets", dict(col=GOLD, gem="e83a3a", back=False))], eye=("ffb01c", "fffbc8"), pupil=.12, nose="3a2228", inner="ff9a8a", innerfur="ffffff", whisker="ffffff", lash=1.3)
+new("EternalSakuraDragon", "Eternal Sakura Dragon", S(APX, girth=1.04, leg=1.04, chest=1.20, length=1.12, headw=1.06, neck=1.10, ear=.86, earround=.1, tail="curl", taill=1.75, tailw=1.15, fluff=.3), F("coon", eyetilt=.42, muzzle=1.0), "ffd0e0",
+    [BK("f48ab4"), ("scales", "fff0f6", dict(op=.85)), ("belly", "fff6e0", {}), M("fffafc"), ("rings", "f06aa0", dict(n=8, w=.28)), SO("f2c14e", .95), ("eyerim", "f06aa0", dict(op=.8)), TT("ff6aa8", .80)],
+    [("antlers", dict(col="8a4a3a", tip="d89a6a", flower="ff8ac0", leaf="8fd87a", z=1.05, out=.85)), ("mane2", dict(cols=("ff8ab8", "ffc4dc"), tip="fff4fa", L=2.5)), ("barbels", dict(col="f2c14e", tip="fff4d0", L=3.2, z=1.2)), ("dragonpearl", dict(col="ffb0d8")), ("sakura", dict(n=3, u0=.12)), ("petalorbit", {}), ("tailfin", dict(col="ff6aa8", col2="fff0f8", z=1.2))], eye=("e83a8a", "fff0fa"), pupil=.14, nose="a83a5a", inner="ffa0c0", whisker="fff4d0")
+# ------------------------------------------------------------------ Divine: the raiju, the beast that rides the lightning
+new("DivineRaiju", "Divine Thunder Raiju", S(APX, girth=1.04, leg=.98, chest=1.12, headw=1.12, cheek=1.2, ear=1.50, earround=0, earw=.92, tail="up", taill=1.2, tailw=.80, fluff=.4), F("round", eyetilt=.30, eye=1.08, smile=.7, muzzle=.85), "ffd43a",
+    [BK("ffb81c"), ("eartip", "3a2430", {}), ("tabby", "8a4a24", dict(n=4, w=.24, low=-.1)), B("fff6c4"), M("fff6c4"), ("brow", "ffffff", dict(kind="glyph", size=.55)), SO("fff6c4", 1.3), ("motif", "ffffff", dict(kind="diamond", at=((.52, .60, .8),), size=.7)), ("rings", "8a4a24", dict(n=3, w=.3))],
+    [("thunderdrums", {}), ("bolttail", {}), ("sparkcheeks", {}), ("bolts", dict(crown=False, shoulders=3, tail=False)), ("shimenawa", {}), ("anklets", dict(col="ffe45a", mat="Glow", h=.34))], eye=("4a3ad8", "bff4ff"), pupil=.30, nose="4a2a2a", inner="ffb07a", innerfur="fff6c4", whisker="ffffff")
+# ------------------------------------------------------------------ the Mother Cat, in her kimono
+cat_("Mother_Tokyo", S(MOM, ear=.98, earround=.15, girth=.98, leg=1.06, headw=1.06, cheek=1.12, fluff=.6, tail="curl", taill=1.4, tailw=1.3, tailend="plume"), "fffaf6",
+    [("earback", "2c2430", dict(frm=.2)), M("ffffff"), B("ffffff"), ("bib", "ffffff", {}), ("eyerim", "ff6a8a", dict(op=.6)), ("cheekspot", "ffa0b0", {}), SO("ffffff", 1.6), TT("2c2430", .74), ("brow", "e8283a", dict(kind="dot", size=.26))],
+    [("kimono", {}), ("kanzashi", {}), ("fangs", dict(L=.6))], eye=("c8283a", "ffd8a0"), pupil=.26, nose="d8607a", inner="ff9ab0", innerfur="ffffff", lash=1.4)
+faces.FACE["Mother_Tokyo"] = F("regal", eye=1.1, eyetilt=.36, headw=1.02) if "regal" in faces.T else F("pixie", eye=1.1)
+IDS = list(NAMES) + ["Mother_Tokyo"]

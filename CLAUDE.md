@@ -1,13 +1,14 @@
 # CLAUDE.md
 
-Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulator game. "Steal a Cat" was its working title (this folder still has that name); in-game text always says **Capture Feline Friends** (owner decision 2026-12-20).
+Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulator game. "Steal a Cat" was its working title; in-game text always says **Capture Feline Friends** (owner decision).
 
 ## Project at a glance
 
-- Full design: [gameplan.md](gameplan.md). Read it before building any feature, and update it when the owner adds or changes a detail.
-- The game lives in **Roblox Studio**, not in this folder. This folder holds docs only. There is no Rojo or file sync.
-- Studio place: **Capture Feline Friends! [ALPHA]**, placeId `99642723369200`, universeId `10789410711` (saved to Roblox).
-- Work in Studio through the Roblox Studio MCP tools (`execute_luau`, `multi_edit`, `script_read`, `search_game_tree`, `inspect_instance`, `screen_capture`, `start_stop_play`, `get_console_output`). Get the `studio_id` from `list_roblox_studios` each session.
+- Full design: [gameplan.md](gameplan.md). Read the sections that fit before building a feature, and update it when the owner adds or changes a detail.
+- **[CLAUDE_HISTORY.md](CLAUDE_HISTORY.md)**: what was built when, with versions, backups (`ServerStorage.Before…`), asset ids, source files and test calls. **Before changing an existing system, `Grep` it for that system's name** (`Ferry`, `BoxShow`, `ToonCats`…); never load it whole. This file wins where they differ.
+- The game lives in **Roblox Studio**, not in this folder: no Rojo, no file sync. This folder holds docs and the sources of models, pictures and videos (`Exports`).
+- Studio place: **Capture Feline Friends! [ALPHA]**, placeId `99642723369200`, universeId `10789410711`.
+- Work through the Roblox Studio MCP tools; get the `studio_id` from `list_roblox_studios` each session.
 
 ## Before writing Roblox code
 
@@ -15,59 +16,111 @@ Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulat
 2. Call `get_best_practices` for the APIs involved and use what it recommends over older APIs from memory.
 3. For anything no skill covers, read the docs page with `http_get` instead of guessing.
 
-## Map facts
+## Never do this
 
-Full map reference with coordinates and part names: gameplan.md §1. Scripts should find things by these names:
+- **Never run these old builders; they undo the current game:** `HubKit` (`Build`, `Railing`), `CliffKit.Build`, `IslandKit`, `CastleWallKit`, `BoatKit`, `FishKit`, `CatKit.BuildAll`, `MotherCatKit.BuildAll`.
+- **Never create Robux passes or products again:** they exist and can't be deleted (ids in `Config.Robux`).
+- Never remove the odds from the Hatch Now window (Roblox requires them for paid random items).
+- Never write a save copy over the owner's save while its `Lock` is set (see Playtests).
+- The owner built the map: edit or remove map parts only when asked. If the map goes missing, tell the owner before rebuilding.
+- Invisible parts (old docks, shop pads, bed parts, wheel `Platform`/`Step`/`Floor`, zone `Ground`) are colliders or used by scripts: keep them.
 
-- `Workspace.Map.Zones/<Zone>`: StartArea, then CatMeadow → SunnyDesert → SnowyPeaks → CoralLagoon → CrystalGarden → CatCastle, along +Z. Each has a `ZoneBounds` part and `ZoneIndex`/`StartZ`/`EndZ` attributes. Since 2026-12-18 farther zones are longer, scaled to their mother cat's speed (240/400/672/976/1328/1712/2240); always read the attributes, never hard-code zone Z values.
-- `Workspace.Map.Cliffs`: the side walls (44 tall, themed tops), built by `ServerStorage.CliffKit` from the zone attributes and `CliffKit.Faces` (the StartArea is wider: faces at x ±130, the zones at ±90, with walls beside the pet store and across the step at z 240); rebuild it after changing zone lengths or widths. Parts can't be longer than 2048 studs: split long walls/barriers.
-- `Workspace.Map.PlayerPlots/Plot1–6` (attributes `PlotId`, `OwnerUserId`; at z 35/110/185 since 2026-12-18): `Cushion` (attribute `Radius`, the area for boxes and cats; read it, it changes as the bed grows), `OwnerSpawn`, `OwnerSign.Board.SignGui` (`OwnerName`, `Income`), `CatWheel` (attributes `Tier`, `Running`, `RunnerSpeed`, `RunnerUserId`, `Center`; `Spinner`, `Base`, `Floor.RunPoint`, `RunZone`; nothing floats above it, by owner decision). The treadmills were replaced by cat wheels on 2026-12-17; rebuild with `ServerStorage.WheelKit`, which also paints the six tier looks (`WheelKit.ApplyTier`).
-- `Workspace.Map.Decorations/<Zone>/SpeedSign` (attribute `RequiredPoints`): each zone's speed-points sign, opposite the `ZoneSign`. Speed is in **speed points** (gameplan §12): `Util.WalkSpeedFor(points)`; WalkSpeed = 20 + 5 × log10(1 + speed), zone signs show 0/900/10K/40K/170K/700K (owner request 2026-12-19; the last three are `SignPoints`, the speed that really escapes her, while `RequiredPoints` 24K/60K/160K set her speed), 15 wheel tiers (tiers 11–15 added 2026-12-19; 2 speed/s, then ×2.5 rounded down) (`Config.Wheels`, looks in `WheelKit.Tiers`); tune `Config.Zones[i].RequiredPoints` and `Config.Speed`. In player-facing text call it just **speed** ("+1 Speed!", "Speed 1,234"); never show WalkSpeed or say "speed points"/"pts" (owner decision).
-- Zone decorations are detailed models from `ServerStorage.DecoKit` (2026-12-18), with a `Centerpiece` model in each zone's middle; the pre-rebuild originals are in `ServerStorage.DecorationsBackup` (gameplan §1). Build new decorations with DecoKit's builders, not plain balls.
-- Up to 3 boxes hatch at a time (`Config.Hatch.MaxBoxes`); extra boxes wait in the inventory (`data.StoredBoxes`). The Cat Index (`Controllers.IndexController`) reads `data.Discovered`. Mother cats sleep at night (`MotherCatService.SetNight`, `EyeClosed` lids from `MotherCatKit`). Special cats' particles come from `ServerStorage.CatFxKit`.
-- Studio playtests only: `LocalPlayer.ClientDebug:Invoke("<Controller>", "<fn>", ...)` calls client controllers (made by `ClientMain`), e.g. to open windows; mouse clicks from the MCP don't reach the game view.
-- Players and mother cats walk through zone decorations (`Decorations/<Zone>` parts taller than 1.2 studs are CanCollide off). `Workspace.Map.Barriers` holds the invisible side/front/back walls.
-- `Workspace.Map.MotherCatSpots/<Zone>.MotherCatSpot` (only her starting point: there are no nests).
-- Boxes reset once every morning onto random spots scattered over each zone (`BoxService.ResetDay`), with no refills during the day (owner decision, gameplan §5). `Workspace.Map.CatSpawns` is a leftover and unused.
-- `Workspace.Map.StartArea.NightBarrier`: the night wall across the path; `DayNightService` shows and hides it.
-- Mother cats wander freely inside their own zone, but a chase follows the thief all the way to the StartArea (z < `Config.MotherCat.SafeZ`); then she walks home (owner decision 2026-12-18, gameplan §6). Caught outside her zone, the box stays where the thief was hit. With several thieves she chases them in pick-up order; picking a loose box back up makes her sprint back, visibly and never teleporting (`Config.MotherCat.RushCatchUpTime`/`RushMinShare`/`RushMaxShare`, slowing to chase speed at `RushNear`). Clients draw each mother cat as a smoothed local copy in `Workspace.MotherCatShows` (the server model is hidden locally); animate the copy, not the server model. Animated wags and bobs use accumulated phases (`phase += dt * speed`), never `sin(os.clock() * speed)` with a changing speed. Hatching boxes show in their own panel above the inventory button (`InventoryController.renderHatchBar`). Boxes can't be dropped in the StartArea and are held in front there (`CarryFront`). At night players already in the StartArea stay put. Don't add nests or sleeping back.
-- `Workspace.Map.StartArea.PetStore` replaced the white front fence and the PETS/SHOP stalls (2026-12-18): `ShopPad.Pad` (stepping on it opens the shop), `TopBellsBoard`/`TopDonatorsBoard` (`Board.BoardGui`), and the cat statue on its roof (`RoofCatStatue`; there is no plaza in the path any more). Its decorative second floor is the `SecondFloor` model. Lanterns carry the attribute `NightLight`.
-- Cat Castle has flat castle fronts on its side walls (`Decorations/CatCastle/CastleWalls`, rebuilt by `ServerStorage.CastleWallKit`, which reads the zone's length); the far end wall is kept free for future zones. The old 3D castle is in `ServerStorage.RetiredMap`.
-- Pets and collars (gameplan §12, 2026-12-18): `PetService` (server) and `PetController` (client) let one cat follow its owner and keep earning; collars (`Config.Collars`, built by `Shared.CollarKit`) multiply wheel speed only while the pet is out. Cat Castle has a checker `Ground` grid (`DecoKit.CheckerGround`); each plot has a winding path to its bed in `StartArea.Path.BedPaths`. Statue ears use `DecoKit.catEar`.
-- Spawn hub (2026-12-19): the StartArea runs from z −80 (`StartZ`; `CliffKit.ShopFace` −79; the PetStore moved back 70) with `StartArea.Hub` (plaza, fountain, garden) and `StartArea.FishingDock` out through a gap in the left cliff (`CliffKit.Gaps`); built by `ServerStorage.HubKit`. Boats are built by `ServerStorage.BoatKit`. Press E on a moored `Ferry` (ProximityPrompt `SailPrompt`, attribute `To` Island/Home) to sail; there are no Fishing or Sail Home pads. The cat bed grows with slot upgrades (`PlotService.SizeBed`, `Config.Slots.BedGrowth`). Cat size doesn't depend on rarity (`Util.GetCatScale`).
-- Fishing (gameplan §16, 2026-12-19): the hub's ferry sails to `Workspace.Map.FishingIsland` (far out at 6000, 0, -2500; built by `ServerStorage.IslandKit`: Cove Shop on stilts with `RodPad`/`MarketPad`, dock, buoy ring and `SwimWall`; fish models by `ServerStorage.FishKit` into `Assets.Fish`). Any rod can be bought (`data.RodsOwned`); the Index has a Fish tab. `FishingService`/`FishingController`, `Remotes.Fishing`/`FishFed`, IAS `ReplicatedStorage.Inputs.FishingContext/Cast`; tunables in `Config.Fishing`/`Config.Fish`. Player attributes `OnIsland`/`Sailing` keep night from sending them home. Test catches: `StudioDebug:Invoke("FishingService","ForceNext", p, fishId)`. Fish have no effects on cats yet (planned).
-- Avatars here use AnimationConstraint joints (Avatar Joint Upgrade). To bend a player's arm on top of animations, set the joint's `Transform` every frame in PreSimulation, after the Animator (FishingController's `bend()`); moving `Attachment0` had no visible effect. Fishing pose numbers: `Config.Fishing.Pose`. Running cats use `Shared.Gait` (trot blending into a gallop).
-- 2026-12-19 second fix list: `CliffKit.Gaps` entries carve a real opening (with height `h`) and fill the rock above it; `IslandKit.RebuildShop`/`WelcomeSign`/`MakePad(…, toes, scale)`; grown beds get a `BedStep` (`PlotService.SizeBed`); fishing had an hourly catch limit (removed 2026-12-20) and has an island WalkSpeed cap (`IslandSpeedCap`); the reveal anchors the player while a box opens (only at their bed since 2026-12-20).
-- 2026-12-19 third fix list: `HubKit.Railing(parent, a, b, h, opts)` takes `skipStart`/`skipEnd` (railings meet at one post) and `lantern(k, n)` (a `DockLantern` replaces that post); never place lanterns beside a railing line. `IslandKit.RebuildRails()` rebuilds only the island docks' rails, pilings and the sloped `FishingPier`. The sail ride shows a copy of the avatar (`Workspace.BoatRider`) on `Workspace.RideBoat`; the real character stays put. The rod hotbar is `FishingController.ToggleRod` with IAS `Inputs.RodHotbarContext/ToggleRod`. The mother cat show copy is drawn at `a.Base * a.Body` (the gait's bounce on top of the smoothing); change `a.Base`, never the root, in `follow`. `execute_luau` resets a Scriptable camera after each call, so set the camera and screenshot in separate steps.
-- 2026-12-20 fourth fix list (details in gameplan §3, §13 "Decided (2026-12-20)", §16):
-  - Income is `Floor × Step^(rarity steps) × weight/WeightMin` per zone (`Config.Income.Zones`); Index rewards in `Config.Index` (`HatchService`, `Util.IndexSpeedReward`). `leaderstats` has Bells and Speed.
-  - Robux: `MonetizationService` handles `ProcessReceipt` and the Auto Wheel pass; ids in `Config.Robux`. They already exist and can't be deleted: never create them again. Wheel speed × `Util.WheelBoostMult(data.WheelBoosts)`. Wheel attributes `AutoRunning`/`AutoCatType`/`AutoCatZone`/`AutoCatId`; `AutoWheelController` draws the cat. To test the pass in Studio, set the player attribute `AutoWheelPass` on the server (it isn't saved), and clear `data.AutoWheelCat` afterwards.
-  - Mother cats have knees (`Knee*` motors, `Shin*` parts; `Gait.Legs` returns `Fold*`). Rebuild them with `MotherCatKit.BuildAll()`.
-  - Fishing: no catch limit, `NightLuck`, feeding (`Config.Fishing.Feed`, `FeedController`), island tutorial (`data.IslandTutorialDone`), `OceanController`. Pets have names (`PetService.Rename`, player attribute `PetName`).
-  - `ReplicatedFirst.LoadingScreen` is the loading screen; Studio loads too fast to see it, so raise its `MIN_TIME` temporarily to screenshot it.
-- Blender cats (2026-12-20, gameplan §13 "Cat redesign"): cats are being remade in Blender (`Exports\CatModels.blend`, 1 Blender unit = 10 studs, uploaded as Model asset revisions with `open_cloud_invoke`, then `insert_asset`). Run each import through `ServerStorage.CatImportKit.Prepare` (it returns a new Model at scale 1, Root part at the ground, `Rigged = true`, plus `AddAnchors`: the invisible `Head` and `NeckAnchor` parts and `CollarRadii`). Every rigged cat moves with `Shared.CatMotion` (`Attach`/`Update`, tunables `Config.CatMotion`); controllers check `CatMotion.Attach(model)` and keep the old Motor6D code for part-built cats. Build each body as separate solid pieces weighted only to their own bones (one fused auto-weighted mesh warped). Keep the old models (`ServerStorage.CatModelsOld`) by owner decision.
-- Every cat has a skeleton (2026-12-21, gameplan §13 "One movement system for every cat"): part-built cats get theirs from `ServerStorage.CatRigKit.Apply` and are moved by `Shared.CatMotion` (`Config.CatMotion.Block`). Their parts follow the bones only in a playtest, so check poses there, not in Edit. Originals are in `ServerStorage.CatModelsBlock_Old`; `CatKit.BuildAll` overwrites the Blender cats.
-- Complete redesign (2026-12-21, gameplan §13 "Complete cat design overhaul", `CatRedesign.md`): all 84 cats and the six Mother Cats are Blender models from `Exports/FelineWork` (one spec per cat in `cats.py`). To change one: edit its spec, `bash run.sh 1 <Id>`, `pose.py`, `tag.py`, PATCH the new GLB onto its asset (`assets.txt`), load it into `ServerStorage.FelineInbox`, then `CatImportKit.ImportFeline`. Per-cat attributes `Pose`, `Contacts`, `TailTip`, `Build` ("Long"/"Mother") drive `CatMotion`; Mother Cats use `Config.CatMotion.Mother`. Never project eyes onto the face from the front (`eyeframe` in `parts.py`), and check them from the side with `eyeview.py`. Backups: `ServerStorage.BeforeFelineRedesign`. `CatKit.BuildAll` and `MotherCatKit.BuildAll` would overwrite the new models.
-- Playtests: a stale session lock from an earlier playtest makes `DataService` fall back to a temporary, unsaved template (0 Bells, no cats). Nothing is lost, but stop, clear `Lock` with `UpdateAsync` (only when `Data` is intact) and restart before testing.
-- Boxes are walk-through for players, mother cats and pets. Day/night and the Secret/Eternal/Divine box rolls run on a shared UTC clock and day seed, so all servers match. The game icon is `GameIcon.png` in this folder.
-- Not in the game by owner decision: zone gates, pillows/DisplaySlots, UpgradePad, LockBarrier. Don't add them back.
-- The map was rebuilt by Claude on 2026-12-17 after the original was deleted. `ServerStorage.MapKit` holds the building helpers used for that. If the map goes missing again, tell the owner before rebuilding.
-- The owner built the map. Edit or remove map parts only when asked.
+## Owner decisions
+
+**Not in the game; don't add back or suggest:** zone gates (the ferry's `IslandLock` is wanted), pillows/DisplaySlots, UpgradePad, LockBarrier, mother cat nests or sleeping in nests, talking to Mother Cats, a sell action in the inventory, a "next goal" display, daily tasks, box refills during the day (rare boxes excepted), separation between bed cats, anything floating above a cat wheel, an hourly catch limit, a cast button on the right on touch.
+
+**Text**
+- Say just **speed** ("+1 Speed!"); never show WalkSpeed or say "speed points"/"pts".
+- Currency is **Bells**. Rarities, exactly: Common, Uncommon, Rare, Epic, Legendary, Mythic, Cosmic, Secret, Eternal, Divine.
+- Zone ids differ from shown names: `Jungle` Tangled Jungle, `Cavern` Glowshroom Cavern, `Volcanic` Ember Volcano, `Sky` Cloud Kingdom, `Galaxy` Stardust Galaxy, `Tokyo` Neon Nekyo.
+
+**Balance**
+- Balance with cat incomes only, never with prices or speeds; shop prices are the owner's. From Crystal Garden on, each zone is much harder; quadrillions, the last wheels and the last collars stay very hard to reach. A rarity always earns more in a farther zone. Check with `Exports/MapWork/income_time.py`. Never change `Config.Income.Before`. Offline pay never uses more than the cats earn now.
+- The first fishing island takes about 20 minutes until Toucan Tropics can be bought; Tropics' six rods about 40 minutes. Check with `fishing_time.py`.
+- Boxes reset once each morning on random spots. Secret, Eternal and Divine boxes appear at random moments instead (`Config.Boxes.Rare`: on average 30 min, 3 h, 24 h over all zones). Divine comes only from the zones Cavern to Galaxy.
+- A cat's weight is rolled once at hatch. Island mutations stack with each other and with one of Gold, Diamond or Rainbow (these only come at hatch, never two of them); their numbers add up (Gold x1.5 + Beach x1.5 = x3, owner decision), and a Mother Cat's own add to the best cat's (`Util.MutationMult`). `cat.Mutation` is the look it shows, `cat.Mutations` all it has: read them with `Util.GetMutations`. Cat size doesn't depend on rarity; 2x is the limit.
+- Only one Mother Cat equipped at a time; Mother Cat rewards are claimed in zone order.
+
+**Mother cats and hits**
+- She wanders in her zone, chases a thief all the way to the StartArea, then walks home, always visibly and never teleporting. Several thieves: in pick-up order. She sprints while a thief is far ahead and chases at normal speed once close (owner decision). A box dropped outside her zone stays where the thief was hit. She sleeps at night.
+- Bat: no hits in the start area, on islands or at night.
+- At night, players already in the StartArea stay put.
+
+**Shows (hatching, catching):** no words during the animation, not even the rarity's name; only the card at the end has text. Turning water must look like real water (`Controllers.WaterFx`). The ferry's wave rises out of the flat sea ahead of the boat and the boat jumps over it, big and fun (owner decision 2026-12-24); never a solid, standing wave. The cat in the back stays seated on the boat during the jump.
+
+**Fishing:** the bite sign and timing bar look the same for every rarity; don't reveal it before the fish is hooked. The rod's end stays in front of the body, and a won fish can't be lost by putting the rod away.
+
+**Look**
+- Box style: Common to Rare the same cardboard box with other details, Epic/Legendary wrapped gifts, Secret and up dramatic.
+- Crystals only in Crystal Garden; no trees on the ground in the Sky; burnt leafless trees in the volcano; no cat bones; no streams with bridges in the new zones; a jungle roof that nearly hides the sky; no wall or gateway between castle and jungle; few lions; zones must not all follow one recipe. Plants in Cat Castle stand in pots.
+- Neon Nekyo: no fish in the air, no real brand signs; the Divine Raiju stays its own design. Cloud Mama has no halo. The Aurora Cat has no neon aurora.
+- Decorations are simple and chunky like the rest of the game, never finely detailed. Coral Lagoon's centre piece stays the clam fountain; the trident cat stands in the ruins; no golden head on the wreck. No trees inside the ski lift, no ice on tree tips.
+- Toucan Tropics: no decorations on the paths (run `TropicsDress.ClearPaths(isl)` after adding any).
+- Keep the old cat models (`ServerStorage.CatModelsOld`). The cats' sit comes from `sit.py`, not from `rest.py`.
+
+**Previews and videos:** the game's logo and name at beginning and end, no other text; all rarities opening quickly near the start, one clean shot each that ends while the box is still seen; a mix of the whole game with ferry and fishing early, box openings and the new zones; no line-up of cats; never show the cat inside a box; real gameplay only (no Blender renders, prices, Robux panels or advertising text).
+
+**Group reward:** no Roblox API can check a like; never claim it is checked. The crate is from the player's farthest zone: 80% Epic and 20% Legendary, or 80% Legendary and 20% Mythic where a zone has no Epics; the reel shows all its cats.
+
+## Map
+
+Reference: gameplan.md §1 (its plot, path, hub and shop coordinates may be outdated: read the live parts).
+
+- `Workspace.Map.Zones/<Zone>`: StartArea, CatMeadow, SunnyDesert, SnowyPeaks, CoralLagoon, CrystalGarden, CatCastle, Jungle, Cavern, Volcanic, Sky, Galaxy, Tokyo, along +Z. Read `StartZ`/`EndZ`/`ZoneIndex`; never hard-code zone Z values. Side walls at x ±90 in the zones.
+- `PlayerPlots/Plot1–6` (`PlotId`, `OwnerUserId`): `Cushion.Radius` changes as the bed grows; plots are turned, so read `CatWheel`'s `Yaw`.
+- `Barriers` (invisible walls), `MotherCatSpots` (starting points), `StartArea.PetStore`, `StartArea.FishingDock`, `StartArea.NightBarrier`. `CatSpawns` is unused.
+- Islands: `FishingIsland`, `RainforestIsland`, listed in `Config.Fishing.Places`. **Islands stay at negative Z**: zone scripts recognise zones by Z. A new island needs its own bat.
+- Rebuild a zone's decorations with `require(ServerStorage.ZoneDress:Clone()).Build("<Zone>")` (SunnyDesert to CatCastle) or `ZoneDressNew` (Jungle on); hand edits there are lost. Landmarks: `ZoneWonders`. Place library models (`MapModels`) with `ValleyKit`. Style: `Exports/MapWork/STYLE.md`.
+- Scenery boxes must not land on needs a `BoxKeepOut` plate (`ValleyKit.keepOut`). Tag new invisible walls `PetWall`, or pets walk through them.
+- Players and mother cats walk through zone decorations (over 1.2 studs tall: CanCollide off). Boxes are walk-through too.
+- Build decorations as small Models so `DecorLodController` hides them whole (`LodKeep` = never hide).
+- Parts can't be longer than 2048 studs.
+- **Streaming resends far scenery in its server state:** reapply local changes to map parts when they arrive (see `IslandGateController`).
 
 ## Code conventions
 
-- Luau with `--!strict` where practical. Typed config tables.
-- Layout (see gameplan §14): `ReplicatedStorage.Shared` (Config, shared modules), `ReplicatedStorage.Remotes`, `ReplicatedStorage.Assets`; `ServerScriptService.Main` + `ServerScriptService.Services/*` (ModuleScripts); `StarterPlayerScripts.ClientMain` + `Controllers/*`.
-- **All tunable numbers go in `ReplicatedStorage.Shared.Config`** (rarities, weights, income per kg, cat sizes, hatch times, zone speeds, spawn weights, event odds, prices, day/night lengths). No magic numbers in services.
-- **Server is the authority** for Bells, cats, slots, box rolls, and timers. Clients send requests; the server validates (distance, Day phase, ownership, cost, already carrying) and replies.
-- Data: `DataStoreService`, key `"User_" .. player.UserId`, `UpdateAsync`, autosave + save on leave + `BindToClose`. Wrap DataStore calls in `pcall`.
-- Use `task.*` (`task.wait`, `task.spawn`, `task.delay`), never `wait`/`spawn`/`delay`.
-- Name rarities exactly: Common, Uncommon, Rare, Epic, Legendary, Mythic, Cosmic, Secret, Eternal, Divine (Royal was removed on 2026-12-19). Secret/Eternal come from their zones' normal box tables, with an alert at the morning reset; Divine is for later zones. Currency is **Bells**.
-- Cats come from the database `Config.Cats` (gameplan §7). A cat's income comes from its zone, rarity and weight (`Config.Income`, `Util.GetCatIncome`, rescaled 2026-12-20) and its weight is rolled once at hatch and never rerolled. Shop prices (collars, wheels, slots) are the owner's and never get rescaled: to rebalance, tune speeds and Bells earned only (owner decision 2026-12-19). Secret/Eternal/Divine alerts also post in chat and are replayed to players who join while such a box is out (`EventService`, `Remotes.EventAlert` "Ready"). Beds start with 7 slots (`Config.Slots.Costs` lists the 8 upgrade prices). `StudioDebug:Invoke("DataService","GetData", p)` returns a copy: change a save with `("SetData", key, p, value)`. Each cat has its own model from `ServerStorage.CatKit` (`CatKit.Looks[catId]`, built into `Assets.Cats/<Zone>/<CatId>`); keep new looks in the same style as the existing ones. Cats with `Kitten = true` are kittens; `Retired` cats (the old event cats) no longer drop and are hidden from the Index. New players get a tutorial (`TutorialController`, `data.TutorialDone`).
-- `ServerStorage.StudioDebug` (Studio playtests only, made by `Main`) lets test scripts call services: `:Invoke("PenService", "AddBox", player, ...)`, `:Invoke("SetData", key, player, value)`. Studio playtests save to the real data store, so put the test account back afterwards.
-- Never use a stretched `Ball` part (Size not equal on all axes): Roblox draws it as a sphere the size of its smallest side, which caused floating paws and beaded tails. Use a Block part with a `SpecialMesh` (MeshType Sphere) instead; the builders in ServerStorage (`CatKit`, `MotherCatKit`, `MapKit`, `WheelKit`) already do this. Check models with `ServerStorage.FloatAudit` and close-up screenshots, not by the numbers alone. Fur markings (stripes, patches) must lie flush on the body: the kits cut them from a slightly larger copy of the body with CSG (`band` in MotherCatKit, `patch` in CatKit) instead of overlapping ovals. Ear accessories stand upright on the outer edge of the ear. The only pink on any paw is the paw print on the sole (`PawPad`/`ToeBean`); no pink tips. Avoid coplanar faces (z-fighting) and see-through overlapping parts in decorations.
-- UI is cute and cat-themed: pastel colors, `UICorner`, `UIStroke`, paw/ear accents, bouncy tweens.
-- Sounds go through `SoundController.Play(name)` with the asset and volume in `Config.Sounds.Effects` (Audio API, no `Sound` objects). Keep them gentle (owner decision): check new sounds with an `AudioAnalyzer` so effects peak around 0.08–0.15 and music stays below them, give each a `Cooldown`, and never add a sound to something that fires every second.
+- Luau with `--!strict` where practical. Typed config tables. `task.*`, never `wait`/`spawn`/`delay`.
+- Layout (gameplan §14): `ReplicatedStorage.Shared`, `.Remotes`, `.Assets`; `ServerScriptService.Main` + `Services/*`; `StarterPlayerScripts.ClientMain` + `Controllers/*`.
+- **All tunable numbers go in `ReplicatedStorage.Shared.Config`.** No magic numbers in services.
+- **Server is the authority** for Bells, cats, slots, box rolls and timers. Clients send requests; the server validates (distance, Day phase, ownership, cost, already carrying) and replies.
+- Data: `DataStoreService`, key `"User_" .. player.UserId`, `UpdateAsync` in `pcall`, autosave + save on leave + `BindToClose`. Bells and cats are in the value's `Data` field, next to `Lock`.
+- Day/night runs on a shared UTC clock. Read the time from `DayNightService`/`DayNightController`, never from `Lighting.ClockTime`. Only `DayNightController` writes to `Lighting` (looks in `Config.Lighting`; the darkness of shows is the attribute `ShowDark`).
+- `Config.FirstSteps`: append steps, never renumber; never put `data.FirstSteps` in `template()`.
+- `LeaderboardService` packs values above 1e17 as a logarithm. Test the boards with `LeaderboardController`'s `Fake`, never by writing to the store.
+
+**UI:** cute, cat-themed, pastel, bouncy tweens. Pop-ups stay subtle and clean (owner decision): build notices with `NotifyController.Card`/`Place`, one column at the top, under Bells and speed, which stand at the screen's very top; rare box alerts only after the loading screen and the welcome card. Tabs with `UIKit.PaintTab`, grey buttons with `UIKit.SetEnabled`. Build windows with `UIKit.Window`/`Button`/`CloseButton`; bars and full-screen flashes with `UIKit.Bar`/`BarSize`/`Cover` (phone notches). Things at the left or right edge go in `UIKit.Edge(gui)`, so phones held sideways show them at the real edge; things halfway up the screen stay clear of the camera on its side (`UIKit.Edge(gui, true)`, owner decision 2026-12-24); on touch the day timer stands top left with the feed button and its list to the right of it when held sideways (clear of the camera), under it when upright (owner decision 2026-12-24); Inventory, Index and the hatching boxes stay clear of the jump button: put things on that side in `InventoryGui`'s `Side` frame (owner decision 2026-12-24). Write emoji in texts; `UIKit` swaps them for painted icons (add new ones to its `EMOJI`). Guis with `UIKit.AutoScale`: divide screen pixels by the UIScale. Things at the bottom middle stand on `UIKit.TutorialTop()`. Auto-sized text stops at 100 pixels.
+
+**Controllers:** every new pop-up must work with one (`Controllers.PadMenu`): build it with `UIKit.Window` or call `UIKit.Track(frame, back)`, connect its X with `UIKit.OnClose`, write keys in hints through `UIKit.Keys(text)`/`UIKit.SetKey`, and give new keys a gamepad binding in `ReplicatedStorage.Inputs`.
+
+**Sound:** `SoundController.Play(name)`, settings in `Config.Sounds.Effects` (Audio API, no `Sound` objects). Gentle (owner decision): effects peak around 0.08–0.15 on an `AudioAnalyzer`, music below them; give each a `Cooldown`; no sound on anything that fires every second. New audio needs permission for this experience.
+
+**Motion and effects**
+- Bobs and wags use accumulated phases (`phase += dt * speed`), never `sin(os.clock() * speed)` with a changing speed.
+- Clients draw each mother cat as a copy in `Workspace.MotherCatShows`: animate the copy, not the server model.
+- Avatars use AnimationConstraint joints: bend an arm through the joint's `Transform` in PreSimulation, not `Attachment0`.
+- Moving previews go through `Shared.PreviewClock`. In a WorldModel move only a rigged cat's Root part, never `PivotTo` every frame.
+- Honour `Glass.Calm` (reduced motion); never flash more than twice a second.
+- `PointLight`s: cats about 0.1–0.15, boxes at most 0.5 (Divine 0.18), or white fur burns out.
+
+## Cats and models
+
+- Data: `Config.Cats` (gameplan §7). Cats from no box (`Config.ExclusiveCats`, `Mother_<Zone>`) are only in `Config.CatById`. Income: `Config.Income`, `Util.GetCatIncome`; call `Util.RefreshMothers` after changing a player's cats.
+- Current cats are made in `Exports/ToonCats` (specs also in `FelineWork/cats.py`), imported with `CatImportKit.ImportFeline` and moved by `Shared.CatMotion`. Read the ToonCats entries in the history before rebuilding one; run `legs.py` and `tears.py` afterwards.
+- `Shared.CatSkin.Apply(model, catType, mutation)` runs on every shown copy of a cat. A new cat that hatches needs Beach, Toucan, Gold, Diamond and Rainbow coats.
+- A controller that shows other players' cats needs `SetOthersHidden`.
+- New uploads go to the **group** (`creator.groupId` 708986528, owner decision); uploads to AEK543 get a 403. Create new SurfaceAppearances one by one, about 5 s apart.
+- Never use a stretched `Ball` part: use a Block with a `SpecialMesh` (Sphere). Avoid coplanar faces and overlapping see-through parts. Faces must wind outward (Roblox draws only the front).
+- Markings lie flush on the body; ear accessories stand upright on the outer edge of the ear; the only pink on a paw is the print on the sole. Check models in close-up screenshots, not by numbers alone.
+
+## Playtests
+
+- **They save to the owner's real save.** Before testing, note an older version id from `ListVersionsAsync` (store `PlayerData_v1`) with the same data; write it back afterwards while `Lock` is nil. Roblox keeps only about one version per hour, so the newest can be replaced by the playtest itself.
+- A fresh `Lock` (under two minutes) means the owner is playing live: the playtest runs on a temporary save. A stale one from an earlier playtest does the same (0 Bells, no cats): stop, clear `Lock` with `UpdateAsync` only when `Data` is intact, restart.
+- As a new player: set `Config.Data.StoreName` to a `TEMP_…` name, then set it back to `PlayerData_v1` and remove the test key.
+- Server: `ServerStorage.StudioDebug:Invoke("<Service>", "<fn>", ...)`. `GetData` returns a copy; change a save with `("SetData", key, p, value)`. Client: `LocalPlayer.ClientDebug:Invoke("<Controller>", "<fn>", ...)`. MCP mouse clicks don't reach the game view.
+- `execute_luau` has its own `require` cache on the client (changing Config there does nothing) and resets a Scriptable camera after each call: set the camera and take the screenshot in separate steps.
+- `screen_capture` doesn't draw `AlwaysOnTop` BillboardGuis, and fails when another window covers Studio. `video_capture` stops after 30 s.
+- A second person may edit in Team Create: check `Players` and what changed before overwriting models.
 
 ## Working style
 
@@ -75,3 +128,4 @@ Full map reference with coordinates and part names: gameplan.md §1. Scripts sho
 - After a change: start a playtest, check `get_console_output` for errors, and `screen_capture` to verify visuals. Stop the playtest when done.
 - Don't call `save_place` after every edit (each save makes a version). Save at the end of a finished step or when asked.
 - When a design detail is unclear, check gameplan §13 (open questions) and ask the owner instead of inventing a rule. Record their answer in gameplan.md.
+- **Keep this file short:** only rules and owner decisions that still apply. Versions, backups, asset ids and how something was built go in CLAUDE_HISTORY.md.

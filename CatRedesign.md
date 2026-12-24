@@ -2,7 +2,9 @@
 
 84 cats in the collection and 6 Mother Cats. Names, rarities, biomes, weights and Bells are unchanged. Weight and Bells per second are the game's own formulas (lightest – heaviest of the rarity).
 
-Built by `Exports/FelineWork` (Blender, headless). Every cat has its own body: the *age tier* sets how grown it is, then the species changes legs, head, ears, fur, tail and proportions.
+**Look updated 2026-12-22:** the cats are now simple cartoon models built by `Exports/ToonCats` (gameplan §13 "cartoon cats"). The identities below (breed, markings, accessories, rarity) still hold; the triangle-heavy models they describe are the old ones. Fins and fangs were redone the same day (`acc.py`).
+
+First built by `Exports/FelineWork` (Blender, headless). Every cat has its own body: the *age tier* sets how grown it is, then the species changes legs, head, ears, fur, tail and proportions.
 
 ## Cat Meadow
 

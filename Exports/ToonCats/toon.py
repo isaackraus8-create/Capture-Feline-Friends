@@ -29,7 +29,7 @@ clamp = lambda x, a, b: min(max(x, a), b)
 def kind(cid):
     r = RARITY.get(cid, ["", "Common"])[1]; return "KITTEN" if cid.endswith("Kitten") else "FIERCE" if r in ("Secret", "Eternal", "Divine") or cid.startswith("Mother_") else "ADULT"
 from tweaks import TWEAK
-import newcats, variety, variety2, mamas, details, tokyo, weekcat
+import newcats, variety, variety2, mamas, details, tokyo, weekcat, cavern2
 def coat_length(raw, tail):
     """0 no fur, 1 short, 2 medium, 3 long: from the breed (fluff and shag of its FelineWork design)"""
     f, g = raw.get("fluff", .4), raw.get("shag", 0); return 0 if f == 0 else 3 if g >= .3 or f >= .85 else 2 if f >= .55 or g > 0 or tail == "plume" else 1
@@ -278,7 +278,7 @@ import acc2; acc2.install(ToonDresser, ToonCoat, coatm)
 import acc3; acc3.install(ToonDresser, ToonCoat, coatm)
 import acc4; acc4.install(ToonDresser, ToonCoat, coatm)
 import acc5; acc5.install(ToonDresser, ToonCoat, coatm)
-import acc6; acc6.install(ToonDresser, ToonCoat, coatm); import acc7; acc7.install(ToonDresser, ToonCoat, coatm)
+import acc6; acc6.install(ToonDresser, ToonCoat, coatm); import acc7; acc7.install(ToonDresser, ToonCoat, coatm); import acc8; acc8.install(ToonDresser, ToonCoat, coatm)
 
 # ---------------------------------------------------------------- one cat
 def normals(sculpt_v, sculpt_q, V, Nlow, n=14):

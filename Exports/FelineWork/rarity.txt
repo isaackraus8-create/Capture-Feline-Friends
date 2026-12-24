@@ -107,6 +107,7 @@ CosmicGeode Cavern|Cosmic|false
 AbyssalNebulaLion Cavern|Cosmic|false
 StarlightCavePanther Cavern|Cosmic|false
 HollowGuardian Cavern|Secret|false
+GlowwormGrotto Cavern|Secret|false
 CrystalSovereign Cavern|Eternal|false
 PrimordialAbyss Cavern|Eternal|false
 DivineCore Cavern|Divine|false

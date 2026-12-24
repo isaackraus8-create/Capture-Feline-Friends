@@ -219,3 +219,9 @@ Show sounds (Audio, group): rise 99916997616976 boom 71276489496516 choir 100701
 CarouselCat (group) 122160592727772
 CarouselBeachCoat (group) 95403537526594
 CarouselToucanCoat (group) 71624091534229
+GlowwormGrotto (group) 125573409564648
+GrottoBeachCoat (group) 107944479309061
+GrottoToucanCoat (group) 137037096363909
+GrottoGoldCoat (group) 88429204102261
+GrottoDiamondCoat (group) 73055778290128
+GrottoRainbowCoat (group) 83776099451781

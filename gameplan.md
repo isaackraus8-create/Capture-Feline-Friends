@@ -692,7 +692,7 @@ Looks only: odds, prices, bite times and catches are unchanged. Old parts and sc
 
 - **Cat paws:** 41 cats and Mother Cats had fur stretched between their front paws when the legs parted. Their left and right legs are now separate.
 - **Casting** (owner request: more realistic): wind up over the shoulder, the rod loads, a fast forward whip, the line released in an arc, then a follow-through. The whole body takes part, the rod really bends (also with a fish on the line) and the line hangs in a curve. A cast takes 1.4 s instead of 0.9 s (`Config.Fishing.CastAnimTime`, `CastAnim`).
-- **Fishing on touch** (owner request): press the rod slot at the bottom middle to cast and to hook; the small X on it puts the rod away. The button on the right is gone because it covered the Index. Keyboard and gamepad are unchanged.
+- **Fishing on touch** (owner request, changed 2026-12-24): a round button beside the jump button casts and catches; the rod slot at the bottom middle takes the rod out or puts it away. Keyboard and gamepad are unchanged.
 - **Ferry:** the cat on the bow is a figurehead bust (chest, collar, bell) on a round cap, so nothing goes through its head.
 - **Thumbnails:** all six were rendered again with the newest models. Ferry: the kid stands on deck and the cat sits on the stern cushion. Castle: Midnight King sits on the throne's seat (the Timeless Empress's wings and tail don't fit in it).
 
@@ -735,7 +735,7 @@ Saved as version 329. Owner request: box openings and fish catches much more dra
 - **Worlds:** Legendary a hall of gold with bells and coins; Mythic a giant lotus between magic circles; Cosmic deep space and a supernova; Secret chains, two giant eyes and a shape you can't make out; Eternal a clock that strikes, breaks and runs backwards; Divine a night sky that shatters, with heaven, a gate, wings and rainbow behind it.
 - **Common to Epic** stay at home and only got stronger bursts.
 - **Fish** also got bigger struggles and leaps in the water: light, whirlpools, waterspouts, rune rings and a sun behind the Divine leap.
-- The Skip button works at any moment of a box opening, and during a catch after 2.5 seconds. Players with "reduced motion" get no shaking and softer flashes.
+- The Skip button works at any moment of a box opening, and during a catch after 2.5 seconds. Players with "reduced motion" get no shaking and softer flashes. Skipping is calm: the camera reaches the box in a quarter of a second, then the box pops without shaking the screen (owner request 2026-12-24).
 
 ### Decided (2026-12-23, settings, zone popup, bats, rarer boxes)
 Saved as version 327.
@@ -758,7 +758,7 @@ Replaces the incomes in §3 and in "five new zones". Only cat incomes changed; p
 
 ### Decided (2026-12-23, one Mother Cat, new player gift)
 - Only one Mother Cat can be equipped at a time; equipping another one swaps them.
-- Players who join for the first time through December 30, 2026 (UTC) get 10,000 Bells to start with.
+- Players who join for the first time until December 31, 2026, 11:59 PM EST (owner request 2026-12-24) get 10,000 Bells to start with.
 
 ### Decided (2026-12-23, two-handed cast, hatching purchases, richer first zones)
 - Casting holds the rod with both hands the whole time, like a surf caster: right hand at the reel, left at the butt; the body turns back, the rod loads, the right hand pushes while the left pulls, then a long follow-through.
@@ -874,6 +874,12 @@ From the owner's PDF "Advanced Zone Expansion". Saved as version 306; changed pa
 - **Bells and speed stand at the very top of the screen**, level with Roblox's own buttons; notices follow right under them.
 - **A won fish stays won:** after the timing bar is won, the rod can't be put away until the catch is over.
 - **Toucan Tropics' lily pads** float above the waves; no water shows inside them.
+
+### Decided (2026-12-24, cavern Secret, chase, phones)
+
+- **Glowworm Grotto Cat**: a second Secret cat in the Glowshroom Cavern (15 cats there now), violet with dripstone horns, glowing glowworm threads and a ridge of little stalagmites. It shares the Secret boxes there half and half with the Hollow Golem Cat.
+- **Mother cats sprint only when a box is picked up**: if the thief is more than 50 studs away at that moment, or picks up a loose box outside her zone. Once she has been close she stays at her normal speed, however far the thief gets.
+- **Phones**: the game is sideways only; notices stand right under Bells and speed.
 
 ### Decided (2026-12-24, cat wheels for Robux)
 - **Passes tab: buy the next cat wheel with Robux.** Owner's pattern: a wheel worth 120M Bells costs 89 Robux, one worth 3B costs 149. From that: 15, 25, 39, 69, 119, 179, 279, 419, 649, 999, 1549, 2399, 3699 and 5699 Robux for wheels 2 to 15.
@@ -994,7 +1000,7 @@ StarterGui
 
 The rod model (2026-12-19) has a cork grip with a butt cap and colored windings, a metal reel seat with a spinning reel, a three-section tapering blank with line guides, a glowing tip, and a charm that matches the rod. The cast eases the arm back and whips it forward with a soft overshoot while the bobber sails out on a smooth arc. The floating bobber is a damped spring on a gentle swell with little nibbles, and the bite tug is smoothed so it never jitters.
 
-**Casting.** Facing water near the shore, press **E** (gamepad X, or the rod slot at the bottom middle on touch; Input Action System `ReplicatedStorage.Inputs.FishingContext/Cast`). The arm swings, the line flies, the bobber nibbles, then "❗ Press E now!": press within the reel window to hook it, then win the **timing bar** (2026-12-22): a fish races back and forth over a bar at the bottom of the screen, press while it is in the green. Two tries; the bar is equally hard for every rarity, and the bite sign is one red "!" for every fish (owner decisions 2026-12-22; `Config.Fishing.Bar`: `Width` 0.29, `Period` 1.85). The catch animation grows with rarity: splashes and a leap with flips for all; a shockwave from Rare; from Epic the camera swings out over the water and looks back at the player with the fish leaping overhead, with letterbox bars; from Legendary a light pillar, flash, "LEGENDARY CATCH!" banner and rays; confetti from Mythic; the screen dims for Secret and Eternal. A card shows the fish, its weight and value ("🎉 New fish!" the first time, "🏆 Whopper!" for a big one), then it flies into the inventory.
+**Casting.** Facing water near the shore, press **E** (gamepad X, or the round button beside the jump button on touch; Input Action System `ReplicatedStorage.Inputs.FishingContext/Cast`). The arm swings, the line flies, the bobber nibbles, then "❗ Press E now!": press within the reel window to hook it, then win the **timing bar** (2026-12-22): a fish races back and forth over a bar at the bottom of the screen, press while it is in the green. Two tries; the bar is equally hard for every rarity, and the bite sign is one red "!" for every fish (owner decisions 2026-12-22; `Config.Fishing.Bar`: `Width` 0.29, `Period` 1.85). The catch animation grows with rarity: splashes and a leap with flips for all; a shockwave from Rare; from Epic the camera swings out over the water and looks back at the player with the fish leaping overhead, with letterbox bars; from Legendary a light pillar, flash, "LEGENDARY CATCH!" banner and rays; confetti from Mythic; the screen dims for Secret and Eternal. A card shows the fish, its weight and value ("🎉 New fish!" the first time, "🏆 Whopper!" for a big one), then it flies into the inventory.
 
 **No catch limit** (removed 2026-12-20 at the owner's request; it was 5 fish per hour). **Night fishing:** at night every rod has 2× luck (`Config.Fishing.NightLuck`).
 

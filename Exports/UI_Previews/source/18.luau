@@ -1,0 +1,5 @@
+local P=game.Players.LocalPlayer local Z=require(P.ZzKit2) local K=Z.K local gui=P.PlayerGui.ZzPreview
+local h=gui["Zz⚡ Hatch Now"] h.Position+=UDim2.fromOffset(0,52) local w=gui["Zz🎡 Wheel Cats"] w.Position+=UDim2.fromOffset(0,40)
+for _,d in w:GetDescendants() do if d.Name=="Ribbon" then d.Size=UDim2.fromOffset(108,26) d.Position-=UDim2.fromOffset(10,0) for _,t in d:GetChildren() do if t.Name~="Band" then t:Destroy() end end elseif d:IsA("Frame") and d.Size==UDim2.fromOffset(130,130) then d.Position-=UDim2.fromOffset(10,0) d.Size=UDim2.fromOffset(122,122) elseif d.Name=="Face" then d.Position-=UDim2.fromOffset(math.floor((d.Position.X.Offset-44)/84+.5)*6,0) end end
+for _,d in gui:GetChildren() do if d:IsA("Frame") and d.Size.X.Offset==148 then d.Position-=UDim2.fromOffset(0,14) end end
+task.wait(.6) return "ok"

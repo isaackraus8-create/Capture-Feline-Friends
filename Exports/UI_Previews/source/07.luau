@@ -1,0 +1,4 @@
+local P=game.Players.LocalPlayer local Z=require(P.ZzKit2) local K,Fx,C,new=Z.K,Z.Fx,Z.C,Z.new local g=P.PlayerGui.ZzPreview local n=0
+for _,d in g:GetDescendants() do if d:IsA("ImageLabel") and d.ImageColor3==Color3.fromRGB(240,232,214) then d.ImageTransparency=1 new("ImageLabel",{BackgroundTransparency=1,AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.fromOffset(44,44),Image=K.Images.ColorWheel,ZIndex=6,Parent=d.Parent},{K.corner(UDim.new(.5,0)),K.stroke(C.PinkDark,2.5)}) end
+if d.Name=="Pet" and d:IsA("Frame") then d.Position=UDim2.new(1,-20,0,22) end end
+task.wait(.5) return "ok"

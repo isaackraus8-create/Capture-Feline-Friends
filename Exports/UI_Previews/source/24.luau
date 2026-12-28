@@ -1,0 +1,2 @@
+local P=game.Players.LocalPlayer local s=P.ZzK3.Source local a='Position=U(-14,-12),Size=UDim2.new(1,28,1,24)' local i,j=s:find(a,1,true) s=s:sub(1,i-1)..'Position=U(-17,-12),Size=UDim2.new(1,34,1,30)'..s:sub(j+1) P.ZzK3:Destroy() local m=Instance.new("ModuleScript") m.Name="ZzK3" m.Source=s m.Parent=P
+local Z=require(m) pcall(function() game:GetService("ContentProvider"):PreloadAsync({game.ReplicatedStorage.ZzProps}) end) Z.index("CatMeadow") task.wait(2.5) return "ok"

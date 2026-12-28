@@ -1,0 +1,6 @@
+local P=game.Players.LocalPlayer local Z=require(P.ZzKit2) local K=Z.K local gui=P.PlayerGui.ZzPreview local U=require(game.ReplicatedStorage.Shared.Util) local cost for _,p in Z.Config.Fishing.Places do if p.Name=="Toucan Tropics" then for k,v in p do if type(v)=="number" and k:lower():find("cost") then cost=v end end end end cost=cost or Z.Config.Fishing.UnlockCost
+for _,d in gui:GetDescendants() do if d:IsA("TextLabel") then
+ if d.Text=="0" or d.Text:match("^%s*0$") then d.Text=d.Text:gsub("0",U.FormatNumber(cost)) end
+ if d.Text:find("Better luck") then d.Text=d.Text:gsub("Better luck","Luck ×3.2") elseif d.Text:find("Stronger pull") then d.Text=("🔔 Fish worth ×8") K.Iconify(d) d.Size=UDim2.fromOffset(138,18) end
+ if d.Text=="Toucan Tropics" then for _,x in d.Parent.Parent.Parent:GetDescendants() do if x:IsA("ViewportFrame") then x.Parent.ClipsDescendants=true local c=x.CurrentCamera c.CFrame=c.CFrame*CFrame.new(0,-.02,0) c.FieldOfView=19 end end end end end
+task.wait(.6) return tostring(cost)

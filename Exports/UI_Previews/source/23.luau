@@ -1,0 +1,1 @@
+local bad={} for n in ("LagoonClam,LagoonOctopus,MeadowTeaParty,MeadowHives,SnowIcePalace,PineSnowBig,PineSnowMid,DesertSphinx,CrystalMusicBox,CrystalGeode,RoyalCarriage"):gmatch("[^,]+") do local m=game.ServerStorage.MapModels:FindFirstChild(n) if m then m:Clone().Parent=game.ReplicatedStorage.ZzProps else table.insert(bad,n) end end return table.concat(bad,",")

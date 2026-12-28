@@ -308,6 +308,8 @@ Owner decision (2026-12-19): "rarer = rarer". Inside a zone each rarer tier is l
 
 Style: soft pastel colors, rounded corners, thick outlines, paw-print and cat-ear accents, bouncy tween animations, a round friendly font (e.g. Fredoka One / Gotham Black).
 
+**Makeover (owner request 2026-12-28):** every screen has its own look and a cat of its own: cats peek over windows, tabs like folders, kitten faces on notices and switches, zone pictures behind the Index, cards that pop in one after another. Pieces: `Controllers.UICute`.
+
 **HUD (always on screen)**
 - Bells counter with bell logo and income per second
 - Day/Night timer (bottom right)
@@ -354,6 +356,7 @@ Style: soft pastel colors, rounded corners, thick outlines, paw-print and cat-ea
   - When the target is off screen, a pink arrow at the screen edge points toward it.
   - For UI steps, an arrow points at the button.
   - The screen arrows are drawn from frames, because the game fonts have no arrow glyphs. The card moves up above the wheel's "Hop off" button while running.
+- **Every step has something to do (owner request 2026-12-28, v387):** no step only waits. While the first box hatches the player runs in the wheel; with too few Bells they grab another box; at night they run in the wheel until morning. Paw prints lie on top of the path and follow a way that can be walked.
 - **Shown once:** the server keeps `data.TutorialDone` (player attribute `TutorialDone`; `Remotes.Tutorial` "Done" / "Restart"). Players who already had cats or speed before 2026-12-19 count as done. "🐾 Replay tutorial" in the "?" How to Play window plays it again.
 
 **Changed 2026-12-23 (owner request):** no boards on the shop wall any more. The Top Donators board is gone; Top Bells and the group reward board (§13) stand side by side right of the shop, so nothing is in the way of the path to the ferry. What follows is the older state.
@@ -886,6 +889,10 @@ From the owner's PDF "Advanced Zone Expansion". Saved as version 306; changed pa
 ### Decided (2026-12-24, cat wheels for Robux)
 - **Passes tab: buy the next cat wheel with Robux.** Owner's pattern: a wheel worth 120M Bells costs 89 Robux, one worth 3B costs 149. From that: 15, 25, 39, 69, 119, 179, 279, 419, 649, 999, 1549, 2399, 3699 and 5699 Robux for wheels 2 to 15.
 
+### Decided (2026-12-28, bundles of Bells, Gold and speed)
+- Six bundles each (Handful, Pouch, Basket, Chest, Cart, Mountain) in the Passes tab: Bells 39 to 1,499 Robux, Gold 29 to 699, speed 49 to 1,499 (prices picked by Claude after Steal an Egg and similar games). They grow with the player, but gently (owner decision, after trying a stronger growth and fixed amounts). Bells: 2, 5, 15, 35, 60 and 240 minutes of what the cats earn; buying the next wheels directly always costs less Robux than Bells for them. Gold: 0.3 to 15 times the next rod or island. Speed: 10 minutes to 12 hours in the own wheel. Each has a minimum for new players.
+- Whoever tries to buy something with too few Bells or too little Gold is offered the smallest bundle that is enough. Speed is only sold in the shop.
+
 ### Decided (2026-12-27, owner's big list)
 
 - House: sounds must sound real; the bath fills before and drains after; nobody can move at all during a show; player bath and shower; a "Lights off" choice, and Night is really dim; more TV channels; the fountain gives milk; furniture can be coloured; counters are separate pieces that join.
@@ -894,6 +901,7 @@ From the owner's PDF "Advanced Zone Expansion". Saved as version 306; changed pa
 - Players run through each other. At night anybody in the zones is sent back at any moment, but not somebody who stands at the night wall.
 - Cats show zzz at night. Big shows can be skipped with one press.
 - The 7 day gift opens by itself on joining when it can be claimed, after every other joining pop-up (also when those are skipped).
+- **Play Gifts (owner request 2026-12-28, v388):** six gifts a day for playing, after 5, 10, 20, 30, 50 and 70 minutes in all: a few Bells, some speed, a box, 3 Hatch Now minutes, more Bells, a rarer box. They grow with the wait and fit the player's own progress, so none skips the game (`Config.PlayGift`). The time counts on after leaving and coming back the same day. They share the gift window with the 7 Day Gift; the gift button shows the time left, then a green "Claim!", and a short notice says when one is ready.
 - Hits, steps, pick-ups and such play at a random pitch from 0.92 to 1.08.
 - Passes: categories in a menu on the left, large cute cards on the right. The Santa Crate's cats show no income on the tab; cats that earn a share of the best cat show the value, never the percentage.
 - Interface: detailed, animated, different from zone to zone, still in the game's style, and never a copy of another game's.
@@ -1023,6 +1031,8 @@ The rod model (2026-12-19) has a cork grip with a butt cap and colored windings,
 
 **Island tutorial** (2026-12-20). On a player's first trip to the island a short tutorial runs (`TutorialController` "Island" track, saved as `data.IslandTutorialDone`): the free first rod, hold it, cast and catch, sell at the market for Gold, better rods, and a tip about night luck and sailing home.
 
+Since 2026-12-28 (v387) its words follow what the player does: go to the water, turn to it, cast, wait, catch, stop in the green, pick the fish, sell. The Furniture Shop has a search field over all its tabs.
+
 **Access and Gold** (owner request 2026-12-22). A barrier with a golden cat padlock (`FishingDock.IslandLock`, `IslandGateController`) closes the dock's gate until the player unlocks the island once for 5M Bells (`Config.Fishing.UnlockCost`, `data.IslandUnlocked`); the first rod is then free. On the island the money pill shows **Gold** (`data.Gold`): fish sell for it and rods cost it. Anyone who has been to the island before passes for free (owner decision 2026-12-22): a rod, a fish or its finished tutorial counts as proof, checked on every load in `DataService`; their fish were repriced once in Gold (`data.GoldVersion`).
 
 **Toucan Tropics** (owner request 2026-12-23), the second island (`Workspace.Map.RainforestIsland`, centre 6000, 0, -6500; `Config.Fishing.Places`):
@@ -1088,7 +1098,7 @@ Moved from the test game "CFF House Test" on the owner's word. Bigger houses (pa
 
 - A Limited tab right before Passes, with a red "!" until the player looks, and a small sign over the shop's pad. The offer runs one week (to 1 January 2027, 11:59 PM New York), with a countdown.
 - Santa Crate, 99 Robux for 1, 249 for 3, 799 for 10, 3499 for 50, each its own button. Six Christmas cats that come from nowhere else: Gingerbread Cat (Legendary, 39%), Peppermint Twist Cat (Mythic, 24%), Christmas Tree Cat (Cosmic, 18%), Midnight Reindeer Cat (Secret, 12%), Eternal Santa Claws (Eternal, 6.5%), Divine North Star (Divine, 0.5%).
-- Income: 0.4, 0.6, 0.9, 1.3, 2 and 5 times the player's best ordinary cat, at least 500, 1.5K, 5K, 15K, 50K and 250K Bells/s. They can't be sold.
+- Income (owner request 2026-12-28; before that a share of the best ordinary cat): a set amount for everybody: Gingerbread 1M, Peppermint 8M, Christmas Tree 75M, Midnight Reindeer 600M, Eternal Santa Claws 5B, Divine North Star 250B Bells/s, times the cat's mutations. They never count as the "best ordinary cat" of Mother Cats and the Merry-Go-Meow. They can't be sold.
 
 ## 19. Opening film for new players (owner request 2026-12-25; one short zoom since 2026-12-26)
 

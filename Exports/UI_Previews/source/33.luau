@@ -1,0 +1,1 @@
+local n={} for _,x in game.ServerStorage.MapModels:GetChildren() do if x.Name:find("Tropic") or x.Name:find("Toucan") or x.Name:find("Fish") or x.Name:find("Dock") then table.insert(n,x.Name) if not game.ReplicatedStorage.ZzProps:FindFirstChild(x.Name) then x:Clone().Parent=game.ReplicatedStorage.ZzProps end end end return table.concat(n,",")

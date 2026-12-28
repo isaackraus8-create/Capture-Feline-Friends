@@ -1,0 +1,3 @@
+local P=game.Players.LocalPlayer local Z=require(P.ZzK3) local win for _,g in P.PlayerGui:GetDescendants() do if g.Name=="ZzW" and g:IsA("GuiObject") then win=g end end
+for _,e in win.Parent:GetChildren() do if e.Name=="Ears" and e.ZIndex==win.ZIndex-1 and math.abs(e.Position.X.Offset-620)<2 and e.Size.X.Offset==420 then e:Destroy() end end
+local p=Instance.new("Frame") p.BackgroundTransparency=1 p.Position=UDim2.fromOffset(620,400) p.Size=UDim2.fromOffset(420,62) p.ZIndex=3 p.Parent=win.Parent Z.ears(p,420,62,28,Color3.fromRGB(255,176,206),76,{rim=Color3.fromRGB(190,60,110)}) task.wait(1.2) return 1

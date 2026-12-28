@@ -1,0 +1,5 @@
+ZF HouseTiny 1 1.21 at (11.7, 0.35, 0.78) n (0.0, 0.0, -1.0) Main/TintMain
+ZF FencePost2 1 1.06 at (0.0, 0.0, -0.02) n (0.0, 0.0, -1.0) Main/TintMain
+ZF HouseGate 2 1.30 at (-5.0, 0.0, -0.02) n (0.0, 0.0, -1.0) Main/TintMain | 1.30 at (5.0, 0.0, -0.02) n (0.0, 0.0, -1.0) Main/TintMain
+ZF HouseMail 1 0.38 at (0.0, 0.0, -0.02) n (0.0, 0.0, -1.0) Main/TintMain
+ZF done home_out

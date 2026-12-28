@@ -24,9 +24,10 @@ def path_(n):
     if n == "Castle": return lambda x, z: base_(x, z) + 5.5 * ss((z - a) / 34)      # narrows until it is hidden under the carpet
     return lambda x, z: base_(x, z, px_(n, z)) if n == "Meadow" else smin(base_(x, z, px_(n, z)), np.hypot(x, z - (a + b) / 2) - 19.5, 9)
 def spawn_(x, z):
-    d = np.hypot(x - HUB[0], z - HUB[1]) - 33; t = ss((z - 178) / 58); d = smin(d, seg(x, z, (0, -8), (0, 262), 11.5) * (1 - t) + base_(x, z) * t); d = smin(d, np.hypot(x * .86, z + 12) - 29, 10); d = smin(d, seg(x, z, (-30, -39), (30, -39), 9), 8)
+    d = np.hypot(x - HUB[0], z - HUB[1]) - 33; t = ss((z - 178) / 58); d = smin(d, seg(x, z, (0, -96), (0, 262), 11.5) * (1 - t) + base_(x, z) * t); d = smin(d, np.hypot(x * .86, z + 100) - 29, 10); d = smin(d, seg(x, z, (-30, -127), (30, -127), 9), 8)
     for p in PLOTS: d = smin(d, seg(x, z, HUB, bed_end(p), 6.8), 9)
-    return smin(d, seg(x, z, (-24, -30), (-131, -45), 6), 9)
+    d = smin(d, terrace(x, z), 6)      # (the paving reaches the shop's front, benches and pots stand on it; owner request 2026-12-27)
+    return smin(d, seg(x, z, (-24, -118), (-194, -107), 6), 9)
 def wave(x, z): return (nz(x, z, 21) * .8 + nz(x, z, 8) * .45) * 30
 def zones(x, z, sharp=1.0):
     """how much of each zone's colours is seen here: [(zone, weight)]"""
@@ -58,7 +59,7 @@ def grid2(f, xs, zs):
             if len(q) > 2: out.append(q)
     return out
 # one field of flagstones from the plaza to the castle: cell 7 in the spawn, 5.6 in the zones
-PT = [np.array((-140 + (i + .5 + hsh(1, i, j, 0) * .72 - .36) * 7.0, -64 + (j + .5 + hsh(1, i, j, 1) * .72 - .36) * 7.0)) for i in range(37) for j in range(43)]
+PT = [np.array((-140 + (i + .5 + hsh(1, i, j, 0) * .72 - .36) * 7.0, -64 + (j + .5 + hsh(1, i, j, 1) * .72 - .36) * 7.0)) for i in range(-11, 41) for j in range(-14, 43)]
 PT += [np.array((-48 + (i + .5 + hsh(2, i, j, 0) * .72 - .36) * 5.6, 240 + (j + .5 + hsh(2, i, j, 1) * .72 - .36) * 5.6)) for i in range(18) for j in range(270)]; PTA = np.array(PT)
 def paving(m, f, z0, z1, h, keep, col, medal=None):
     L = m.on("Stones", ao=False).L.setdefault("Stones", dict(v=[], f=[], c=[], s=[]))
@@ -83,13 +84,13 @@ def share(z):
 XS = np.arange(-92, 92.1, 184 / 30)
 def SpawnGround():
     m = Model("SpawnGround", 4); rg = random.Random(8); ell = lambda x, z: (1 - np.hypot((x - CX) / (A + 6), (z - CZ) / (B + 6))) * 170; W = lambda z: float(ss((z - 165) / 75))
-    xs = np.array(sorted(set(np.round(np.r_[np.arange(-180, -92, 8.8), XS, np.arange(100.8, 181, 8.8)], 4)))); zs = np.r_[np.arange(-120, 160, 10), np.arange(160, 240.1, 5)]
+    xs = np.array(sorted(set(np.round(np.r_[np.arange(-250.4, -92.1, 8.8), XS, np.arange(100.8, 251, 8.8)], 4)))); zs = np.r_[np.arange(-210, 160, 10), np.arange(160, 240.1, 5)]
     def gc(x, z): w = W(z); return grass_at(x, z, float(spawn_(np.array(x), np.array(z))), ell(x, z) * (1 - w) + (92 - abs(x)) * w if abs(x) < 92 else ell(x, z))
-    raw(m, "Grass", grid2(lambda x, z: np.maximum(-ell(x, z), z - 240.001), xs, zs), .03, gc)
+    raw(m, "Grass", grid2(lambda x, z: np.maximum(np.minimum(-ell(x, z), np.hypot(x + 188, z + 124) - 13), z - 240.001), xs, zs), .03, gc)      # (the round bit: the foot of the rocks by the dock gate)
     pc = lambda x, z: mix(mix(c("path_lo"), c("path"), np.clip(.45 + nz(x, z, 9) * .9, .1, .9)) * SPAWN_TINT, path_at(x, z, float(spawn_(np.array(x), np.array(z)))), W(z))
-    raw(m, "Path", grid2(lambda x, z: np.maximum(spawn_(x, z), z - 240.001), np.arange(-140, 112.1, 4), np.arange(-64, 240.1, 4)), .07, pc)
-    paving(m, spawn_, -64, 240, .17, lambda z: 1 - .4 * float(ss((z - 170) / 75)), lambda p, r: mix(mix(c("path"), c("path_hi"), r ** 1.5) * SPAWN_STONE, stone_col(p, r), W(p[1])), (*HUB, 15))
-    kerb(m, spawn_, -141, 111, -63, 243, 4.6, rg, lambda x, z: z > 239 or z < -47 and abs(x) < 52 or x < -127 or z > 172 and hsh(5, round(x * 3), round(z * 3)) < (z - 172) / 58); return m
+    raw(m, "Path", grid2(spawn_, np.arange(-208, 140.1, 4), np.arange(-152, 240.1, 4)), .07, pc)
+    paving(m, spawn_, -152, 240, .17, lambda z: 1 - .4 * float(ss((z - 170) / 75)), lambda p, r: mix(mix(c("path"), c("path_hi"), r ** 1.5) * SPAWN_STONE, stone_col(p, r), W(p[1])), (*HUB, 15))
+    kerb(m, spawn_, -205.37, 143, -151.41, 243, 4.6, rg, lambda x, z: z > 239 or z < -135 and abs(x) < 51.6 or x < -190 or z > 172 and hsh(5, round(x * 3), round(z * 3)) < (z - 172) / 58); return m
 def ground(n, name, seed):
     _, a, b = Z[IX[n]]; f = path_(n); m = Model(name, seed); zs = lines(a, b, 8, 4, (a, b)); at = lambda x, z: float(f(np.array(x), np.array(z)))
     raw(m, "Grass", grid2(lambda x, z: -np.ones_like(x), XS, zs), .03, lambda x, z: grass_at(x, z, at(x, z), 92 - abs(x))); raw(m, "Path", grid2(f, np.arange(-48, 48.1, 4), lines(a, b, 4, 4, ())), .07, lambda x, z: path_at(x, z, at(x, z))); paving(m, f, a, b, .15, share, stone_col)

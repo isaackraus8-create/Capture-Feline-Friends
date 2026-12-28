@@ -1,0 +1,26 @@
+# Icons of the living house (2026-12-25): 4 x 3 icons of 128 px -> out/ui/icons3.png. blender -b --factory-startup -P icons3.py
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import icons; from icons import *
+import homekit as H
+from homekit import soft, up, rr, heart, star5, oval, rim, PINK, ROSE, BLUE, SKYB, MINTK, LILA, BUT, OAK, OAKL, CREAM as CR, WHITE as WH, GOLD, INK, CORAL as CO, K, fish
+B_ = lambda m, f: f(m)
+def chair(m): soft(m, (2.0, .8, 1.9), (0, .5, -.3), e=.4, **PINK); soft(m, (2.1, 1.7, .6), (0, -.2, -.5), e=.45, **ROSE); [soft(m, (.55, 1.7, .95), (q * 1.05, -.2, -.6), e=.5, **PINK) for q in (-1, 1)]; [m.cyl(.16, .5, (x, y, -1.15), n=10, bevel=.03, **OAK) for x in (-.9, .9) for y in (-.7, .5)]; m.box((2.5, 1.5, .4), (0, -.1, -.85), bevel=.12, **PINK)
+def lift(m):
+    catface(m, dict(col="FFC98A", hi="FFE9C8", lo="E8964E")); n = len(m.L["Main"]["v"]); m.L["Main"]["v"] = [(x * .72, y * .72, z * .72 + .32) for x, y, z in m.L["Main"]["v"]]
+    for q in (-1, 1): m.tube([(q * 1.45, -.1, -1.2), (q * 1.0, -.7, -.95), (q * .3, -.95, -.85)], [.3, .27, .25], 10, **BLUE); m.ball(.3, (q * .22, -1.0, -.84), sub=2, **K("FFD9BE"))
+def bulb(m): m.lathe([(.42, -.35), (.5, -.1), (.95, .55), (.98, .95), (.7, 1.35), (0, 1.55)], (0, 0, -.2), n=24, **K("FFDF6E")); [m.cyl(.44 - .04 * i, .24, (0, 0, -.8 - .26 * i), n=16, bevel=.06, **K("B9B4D8")) for i in range(2)]; m.ball(.2, (0, 0, -1.1), sub=1, **INK); [m.tube([(1.2 * math.cos(a), 0, .6 + 1.2 * math.sin(a)), (1.5 * math.cos(a), 0, .6 + 1.5 * math.sin(a))], .1, 6, **K("FFB84A")) for a in (0, PI / 4, PI / 2, PI * .75, PI)]
+def snack(m): m.cyl(.92, .3, (-.4, .2, -.15), FRONT, n=22, bevel=.1, **K("E0A468")); [m.ball(.16, (-.4 + .55 * math.cos(a), -.12, -.15 + .55 * math.sin(a)), sub=1, **K("7A4A38")) for a in (1.4, 2.6, 3.9, 5.0)]; m.lathe([(.42, 0), (.55, 1.5), (.48, 1.5), (.44, 1.2), (0, 1.2)], (.72, -.4, -1.1), n=18, **K("BFE6FA")); m.lathe([(.46, .1), (.545, 1.15)], (.72, -.4, -1.1), n=18, **WH); m.tube([(.75, -.4, .1), (.95, -.4, .9), (1.25, -.4, 1.05)], .09, 7, **CO)
+def camera(m): m.box((2.5, .8, 1.6), (0, 0, -1.0), bevel=.25, **LILA); m.box((.9, .7, .4), (0, 0, .5), bevel=.12, **LILA); m.cyl(.72, .35, (0, -.35, -.2), FRONT, n=24, bevel=.08, **WH); m.cyl(.52, .2, (0, -.62, -.2), FRONT, n=22, bevel=.05, **INK); m.ball((.16, .05, .16), (-.18, -.84, 0), sub=1, **WH); m.box((.4, .1, .24), (.9, -.42, .2), bevel=.05, **BUT); m.ball(.17, (-.9, 0, .66), sub=1, **ROSE)
+def yarn(m):
+    m.ball(1.12, (0, 0, .1), sub=3, **PINK)
+    for t in (0, .28, .56, -.28): m.tube([(1.13 * math.cos(a), -1.13 * abs(math.sin(a)) * math.cos(t), .1 + 1.13 * math.sin(a) * math.sin(t + .9) * .9) for a in np.linspace(0, PI, 14)], .07, 5, **ROSE)
+    m.tube([(.6, -.3, -.9), (1.1, -.5, -1.15), (1.6, -.4, -.95)], .1, 6, **ROSE)
+def whistle(m): m.cyl(.85, .7, (-.35, .35, -.2), FRONT, n=22, bevel=.12, **CO); m.box((1.5, .7, .5), (.65, 0, .12), bevel=.1, **CO); m.box((.5, .5, .1), (.1, -.02, .6), bevel=0, **INK); m.cyl(.36, .1, (-.35, -.33, -.2), FRONT, n=16, bevel=.03, **CR); [m.tube([(-1.0 + .5 * i, 0, 1.0), (-1.2 + .55 * i, 0, 1.45)], .1, 6, **BUT) for i in range(3)]
+def potic(m): m.lathe([(.9, 0), (1.05, .15), (1.1, 1.1), (1.0, 1.15), (.96, .95), (0, .95)], (0, 0, -1.05), n=24, **K("F0637A")); [m.tube([(q * 1.05, 0, -.3), (q * 1.45, 0, -.25), (q * 1.45, 0, -.55), (q * 1.05, 0, -.55)], .12, 7, **OAK) for q in (-1, 1)]; [m.tube([(x, -.2, .3), (x + .18, -.2, .65), (x - .12, -.2, 1.0), (x + .08, -.2, 1.35)], [.1, .14, .12, .05], 7, **WH) for x in (-.5, 0, .5)]
+def tapic(m): m.tube([(.8, 0, -1.0), (.8, 0, .5), (.6, 0, .85), (.1, 0, .95), (-.4, 0, .75), (-.5, 0, .3)], .27, 12, **K("B9C6E8")); m.cyl(.34, .25, (-.5, 0, .1), n=14, bevel=.05, **K("B9C6E8")); m.box((.9, .3, .25), (.8, 0, 1.05), bevel=.1, **CO); m.cyl(.13, .3, (.8, 0, .85), n=10, **K("B9C6E8")); m.lathe([(0, -.45), (.32, -.2), (.3, .02), (0, .55)], (-.5, 0, -.65), n=16, col="6CC8F5", hi="D5F4FF", lo="3E9BE0")
+def trick(m): up(m, star5(1.35, .5), .5, (0, .25, 0), bevel=.16, **K("FFD25A")); [m.ball((.13, .05, .17), (q * .32, -.27, .12), sub=1, **INK) for q in (-1, 1)]; m.tube([(-.2, -.3, -.14), (0, -.33, -.26), (.2, -.3, -.14)], .05, 5, **INK); [up(m, [(x + a, z + b) for a, b in star5(r, .4, 4)], .2, (0, -.1, 0), bevel=.05, **k) for x, z, r, k in ((-1.25, .95, .4, PINK), (1.3, -.9, .42, BLUE))]
+def stroke(m):
+    up(m, [(a, b + .35) for a, b in heart(1.05)], .5, (0, .3, 0), bevel=.16, **K("FF7FA8")); sk = K("FFD9BE"); soft(m, (1.5, .5, .62), (.15, -.45, -1.05), (0, .12, 0), e=.6, **sk); [m.tube([(-.35 - .0 * i, -.5 - .12 * (i - 1.5), -.75 + .0 * i), (-1.15, -.5 - .2 * (i - 1.5), -.72 - .14 * i)], .15, 8, **sk) for i in range(4)]; m.tube([(.1, -.6, -.55), (-.35, -.7, -.25)], .16, 8, **sk); m.box((.6, .65, .75), (1.15, -.45, -1.05), (0, .12, 0), bevel=.14, **BLUE)
+def follow(m): [pawp(m, r, (x, 0, z), rot=(PI / 2, a, 0), h=.35, **k) for r, x, z, a, k in ((.62, -.75, -.75, .5, LILA), (.62, .1, .2, .5, PINK), (.62, .8, .95, .5, K("FF9CCB")))]
+icons.ORDER[:] = [("Chair", chair), ("Lift", lift), ("Bulb", bulb), ("Snack", snack), ("Camera", camera), ("Yarn", yarn), ("Whistle", whistle), ("Pot", potic), ("Tap", tapic), ("Trick", trick), ("Stroke", stroke), ("Follow", follow)]
+if __name__ == "__main__": render(cols=4, out="icons3")

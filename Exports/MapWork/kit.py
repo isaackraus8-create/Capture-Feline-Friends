@@ -28,6 +28,7 @@ class Model:
         bm.normal_update(); bm.verts.index_update(); bm.verts.ensure_lookup_table(); col = c(col); lo_ = c(lo) if lo is not None else col * np.array([.80, .78, .88]); hi_ = c(hi) if hi is not None else mix(col, [1, 1, 1], .22)
         zs = [v.co.z for v in bm.verts]; z0, z1 = min(zs), max(zs); L = s.L.setdefault(s.layer, dict(v=[], f=[], c=[], s=[])); b = len(L["v"]); L["v"] += [tuple(v.co) for v in bm.verts]; tg = bm.faces.layers.int.get("edge")
         for f in bm.faces:
+            L.setdefault("t", {})[len(L["f"])] = tuple(float(x) for x in col)
             L["f"].append([b + v.index for v in f.verts]); L["s"].append(smooth); cs = []
             for v in f.verts:
                 t = (v.co.z - z0) / max(z1 - z0, 1e-6); k = mix(lo_, col, t * 2) if t < .5 else mix(col, hi_, t * 2 - 1)
@@ -123,10 +124,10 @@ class Model:
         for L in s.L.values(): L["V"] = np.array(L["v"], float)
         allv = np.concatenate([L["V"] for L in s.L.values()]); size = allv.max(0) - allv.min(0); reach = reach or max(1.2, min(9, float(size.max()) * .22)); vs, fs = [], []
         for n, L in s.L.items():
-            if s.flags.get(n, {}).get("ao", True) and not s.flags.get(n, {}).get("transparency"): b = len(vs); vs += [V(v) for v in L["V"]]; fs += [[b + i for i in f] for f in L["f"]]
+            if s.flags.get(n, {}).get("ao", True) and not s.flags.get(n, {}).get("transparency") and not s.flags.get(n, {}).get("thin"): b = len(vs); vs += [V(v) for v in L["V"]]; fs += [[b + i for i in f] for f in L["f"]]
         g = float(size.max()) * 3; b = len(vs); vs += [V((-g, -g, -.02)), V((g, -g, -.02)), V((g, g, -.02)), V((-g, g, -.02))]; fs.append([b, b + 1, b + 2, b + 3]); tree = BVHTree.FromPolygons(vs, fs); rays = []
         for i in range(14): z = 1 - (i + .5) / 14; a = i * 2.39996; q = math.sqrt(1 - z * z); rays.append(V((q * math.cos(a), q * math.sin(a), z)))
-        out = []; s.info = {}
+        out = []; s.info = {}; base = tintbase(s) if TINT else None
         for n, L in s.L.items():
             fl = s.flags.get(n, {}); me = bpy.data.meshes.new(s.name + "__" + n); me.from_pydata([tuple(v) for v in L["V"]], [], L["f"]); me.update(); N = np.zeros((len(L["V"]), 3))
             for f, p in zip(L["f"], me.polygons): N[f] += np.array(p.normal) * p.area
@@ -138,13 +139,58 @@ class Model:
                         h = tree.ray_cast(o, q @ d, reach)
                         if h[0] is not None: hit += 1 - h[3] / reach * .7
                     sh[i] = 1 - ao * min(hit / len(rays), 1)
-            col = me.color_attributes.new("Color", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), np.float32); j = 0
-            for f, cs in zip(L["f"], L["c"]):
+            col = me.color_attributes.new("Color", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), np.float32); j = 0; uv = np.zeros((len(me.loops), 2), np.float32); uv[:, 1] = .5; mark = []
+            may = base is not None and not (fl.get("transparency") or fl.get("material")); ti = L.get("t", {})
+            for i, (f, cs) in enumerate(zip(L["f"], L["c"])):
+                mark.append(may and i in ti and fits(ti[i], base))
+                if mark[-1]: q = [split(k, base) for k in cs]; cs = [np.ones(3) * g for g, w in q]; uv[j:j + len(f), 0] = [.03 + .94 * w for g, w in q]
                 for vi, k in zip(f, cs): a = sh[vi]; buf[j, :3] = np.clip(k * (a + (1 - a) * np.array([.42, .36, .62])), 0, 1); j += 1      # shade leans violet-blue, never gray
-            col.data.foreach_set("color", buf.ravel()); me.polygons.foreach_set("use_smooth", L["s"]); me.update(); o = bpy.data.objects.new(s.name + "__" + n, me); bpy.context.scene.collection.objects.link(o); lo, hi = L["V"].min(0), L["V"].max(0); mid = (lo + hi) / 2
-            tris = sum(len(f) - 2 for f in L["f"]); s.info[n] = dict(tris=tris, size=[round(float(x), 4) for x in (hi - lo)[[0, 2, 1]]], mid=[round(float(mid[0]), 4), round(float(mid[2]), 4), round(float(-mid[1]), 4)], **{k: v for k, v in fl.items() if k not in ("ao",)}); out.append(o)
-            if tris > 15000: print("WARN", s.name, n, "has", tris, "triangles (Roblox limit 20000)")
+            col.data.foreach_set("color", buf.ravel()); me.polygons.foreach_set("use_smooth", L["s"]); lo, hi = L["V"].min(0), L["V"].max(0)
+            if any(mark): me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.ravel())
+            me.update()
+            for name, keep in ((n, [not q for q in mark]), (n + "_T", mark)):
+                if not any(keep): continue
+                m2 = me.copy(); m2.name = s.name + "__" + name; L2 = L["V"]
+                if not all(keep):
+                    bm = bmesh.new(); bm.from_mesh(m2); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.faces[i] for i, q in enumerate(keep) if not q], context="FACES"); bm.to_mesh(m2); bm.free(); L2 = np.array([v.co[:] for v in m2.vertices]); lo, hi = L2.min(0), L2.max(0)
+                else: lo, hi = L2.min(0), L2.max(0)
+                o = bpy.data.objects.new(s.name + "__" + name, m2); bpy.context.scene.collection.objects.link(o); mid = (lo + hi) / 2; tris = sum(len(f) - 2 for f, q in zip(L["f"], keep) if q)
+                s.info[name] = dict(**(dict(tint="%02X%02X%02X" % tuple(int(round(x * 255)) for x in base)) if name != n else {}), tris=tris, size=[round(float(x), 4) for x in (hi - lo)[[0, 2, 1]]], mid=[round(float(mid[0]), 4), round(float(mid[2]), 4), round(float(-mid[1]), 4)], **{k: v for k, v in fl.items() if k not in ("ao",)}); out.append(o)
+                if tris > 15000: print("WARN", s.name, name, "has", tris, "triangles (Roblox limit 20000)")
         return out
+# ---- one colour the player can change (owner request 2026-12-27) ----
+# Every piece has one family of colours (its cloth, paint or wood). Its faces lie, by their U, on a picture that runs from see-through
+# to white (out/tint_ramp.png): there the MeshPart's own Color shows, mixed with white by U and darkened by the gray vertex colour. So part.Color = tint looks as before, any other colour repaints it.
+# These faces become a MeshPart of their own, <Layer>_T, with one SurfaceAppearance (AlphaMode Overlay, ColorMap = the ramp).
+TINT = False
+def split(k, b):
+    """the gray g and the share of white w for which g * mix(b, white, w) comes nearest to the colour k"""
+    k = np.asarray(k, float); W = np.linspace(0, 1, 26)[:, None]; M = b * (1 - W) + W; g = np.clip((M @ k) / (M * M).sum(1), 0, 1); e = np.abs(g[:, None] * M - k).sum(1) + W[:, 0] * .004; i = int(e.argmin()); return float(g[i]), float(W[i, 0])
+def fits(k, b):
+    g, w = split(k, b); return np.abs(g * (np.asarray(b) * (1 - w) + w) - np.asarray(k)).max() < .075 and w < .86
+def tintbase(s):
+    """the colour most of the model is painted in; wood, gold and white count less than cloth and paint"""
+    A = {}
+    for n, L in s.L.items():
+        fl = s.flags.get(n, {})
+        if fl.get("transparency") or fl.get("material") or n in ("Water", "Pool"): continue
+        for i, k in L.get("t", {}).items():
+            f = [V(L["v"][j]) for j in L["f"][i]]; A[k] = A.get(k, 0) + sum((f[j] - f[0]).cross(f[j + 1] - f[0]).length / 2 for j in range(1, len(f) - 1))
+    if s.flags.get("tint"): return hx(s.flags["tint"]["col"]) if isinstance(s.flags["tint"]["col"], str) else np.asarray(s.flags["tint"]["col"], float)
+    NOT = [hx(v) for v in ("3D3560", "4A3F5C", "CFEBFA")]; best, top = None, 0
+    def weight(k):
+        a = np.array(k); sat = a.max() - a.min(); h = a / max(a.max(), .01)
+        if any(np.abs(a - q).max() < .02 for q in NOT): return 0
+        if np.abs(a - hx("FFC93C")).max() < .16: return .15            # gold
+        if sat < .12: return .3                                         # white, cream, gray
+        if h[0] == 1 and .55 < h[1] < .85 and h[2] < .72 and a[0] < .92 and a[2] < .62: return .55      # wood
+        return 1.0
+    ks = sorted(A, key=lambda k: -A[k] * weight(k))[:8]
+    for b in ks:
+        if weight(b) == 0: continue
+        t = sum(a * weight(k) for k, a in A.items() if fits(k, np.array(b)))
+        if t > top * 1.06: best, top = np.array(b), t
+    return best
 def mat(at=(0, 0, 0), rot=(0, 0, 0), sc=1): return Matrix.Translation(V(at)) @ Euler(rot).to_matrix().to_4x4() @ (Matrix.Diagonal((sc, sc, sc, 1)) if np.isscalar(sc) else Matrix.Diagonal((*sc, 1)))
 def bevel_(bm, w, top=False):
     if w <= 1e-4: return
@@ -166,8 +212,13 @@ def sheet(fname, models, cols=4, px=380, views=((-28, 22),)):
     sc.eevee.taa_render_samples = 8; sc.view_settings.view_transform = "Standard"; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs; bg[0].default_value = (.62, .72, .95, 1); bg[1].default_value = .85
     su = bpy.data.lights.new("s", "SUN"); su.energy = 2.6; su.angle = .05; su.color = (1, .94, .84); so = bpy.data.objects.new("s", su); so.rotation_euler = (.75, .25, -.6); sc.collection.objects.link(so); cd = bpy.data.cameras.new("c"); cd.type = "ORTHO"; cam = bpy.data.objects.new("c", cd); sc.collection.objects.link(cam); sc.camera = cam; sc.render.resolution_x = sc.render.resolution_y = px; T = []
     gm = bpy.data.meshes.new("g"); gm.from_pydata([(-900, -900, -.03), (900, -900, -.03), (900, 900, -.03), (-900, 900, -.03)], [], [(0, 1, 2, 3)]); go = bpy.data.objects.new("g", gm); sc.collection.objects.link(go); q = bpy.data.materials.new("g"); q.use_nodes = True; next(n for n in q.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (.22, .52, .16, 1); gm.materials.append(q); go.hide_render = bool(os.environ.get("NOGROUND"))
-    for _, obs in models:
-        for o in obs: o.data.materials.append(mt); o.hide_render = True
+    for m, obs in models:
+        for o in obs:
+            q = m.info[o.name.split("__")[1].split(".")[0]]
+            if "tint" in q:      # (the picture shows the piece in its own colour)
+                n = len(o.data.loops); C = np.empty(n * 4, np.float32); U = np.empty(n * 2, np.float32); o.data.color_attributes["Color"].data.foreach_get("color", C); o.data.uv_layers[0].data.foreach_get("uv", U); C = C.reshape(-1, 4); w = np.clip((U[::2] - .03) / .94, 0, 1)[:, None]; C[:, :3] *= hx(q["tint"]) * (1 - w) + w; o.data.color_attributes["Color"].data.foreach_set("color", C.ravel())
+            o.data.materials.append(mt); o.hide_render = True
+    models = [(m, [o for o in obs if m.info[o.name.split("__")[1].split(".")[0]].get("transparency", 0) < .5]) for m, obs in models]
     for m, obs in models:
         P_ = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in obs]); mid = (P_.min(0) + P_.max(0)) / 2; R = np.linalg.norm(P_.max(0) - P_.min(0)); cd.clip_end = R * 8 + 100
         for o in obs: o.hide_render = False

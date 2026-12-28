@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulator game. "Steal a Cat" was its working title; in-game text always says **Capture Feline Friends** (owner decision).
+Guidance for Claude when working on **Steal a Feline Friend!**, a Roblox simulator game. In-game text always says **Steal a Feline Friend!** (owner decision 2026-12-27; before that it was "Capture Feline Friends", so older notes, file and folder names still say that).
 
 ## Project at a glance
 
 - Full design: [gameplan.md](gameplan.md). Read the sections that fit before building a feature, and update it when the owner adds or changes a detail.
 - **[CLAUDE_HISTORY.md](CLAUDE_HISTORY.md)**: what was built when, with versions, backups (`ServerStorage.Before…`), asset ids, source files and test calls. **Before changing an existing system, `Grep` it for that system's name** (`Ferry`, `BoxShow`, `ToonCats`…); never load it whole. This file wins where they differ.
 - The game lives in **Roblox Studio**, not in this folder: no Rojo, no file sync. This folder holds docs and the sources of models, pictures and videos (`Exports`).
-- Studio place: **Capture Feline Friends! [ALPHA]**, placeId `99642723369200`, universeId `10789410711`.
+- Studio place: **[🎁] Steal a Feline Friend!**, placeId `99642723369200`, universeId `10789410711`.
 - Work through the Roblox Studio MCP tools; get the `studio_id` from `list_roblox_studios` each session.
 
 ## Before writing Roblox code
@@ -19,7 +19,7 @@ Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulat
 ## Never do this
 
 - **Never run these old builders; they undo the current game:** `HubKit` (`Build`, `Railing`), `CliffKit.Build`, `IslandKit`, `CastleWallKit`, `BoatKit`, `FishKit`, `CatKit.BuildAll`, `MotherCatKit.BuildAll`.
-- **Never create Robux passes or products again:** they exist and can't be deleted (ids in `Config.Robux`).
+- **Never create Robux passes, products or badges again:** they exist (ids in `Config.Robux`, `Shared.ConfigLimited` and `Config.Badges`); new ones only when the owner asks.
 - Never remove the odds from the Hatch Now window or its `HatchNowOk` check (Roblox requires both for paid random items).
 - Never write a save copy over the owner's save while its `Lock` is set (see Playtests).
 - The owner built the map: edit or remove map parts only when asked. If the map goes missing, tell the owner before rebuilding.
@@ -38,13 +38,15 @@ Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulat
 - Balance with cat incomes only, never with prices or speeds; shop prices are the owner's. From Crystal Garden on, each zone is much harder; quadrillions, the last wheels and the last collars stay very hard to reach. A rarity always earns more in a farther zone. Check with `Exports/MapWork/income_time.py`. Never change `Config.Income.Before`. Offline pay never uses more than the cats earn now.
 - The first fishing island takes about 20 minutes until Toucan Tropics can be bought; Tropics' six rods about 40 minutes. Check with `fishing_time.py`.
 - Boxes reset once each morning on random spots. Secret, Eternal and Divine boxes appear at random moments instead (`Config.Boxes.Rare`: on average 30 min, 3 h, 24 h over all zones). Divine comes only from the zones Cavern to Galaxy.
-- A cat's weight is rolled once at hatch. Island mutations stack with each other and with one of Gold, Diamond or Rainbow (these only come at hatch, never two of them); their numbers add up (Gold x1.5 + Beach x1.5 = x3, owner decision), and a Mother Cat's own add to the best cat's (`Util.MutationMult`). `cat.Mutation` is the look it shows, `cat.Mutations` all it has: read them with `Util.GetMutations`. Cat size doesn't depend on rarity; 2x is the limit.
+- A cat's weight is rolled once at hatch. Island mutations stack with each other and with one of Gold, Diamond or Rainbow (these only come at hatch, never two of them); their numbers add up (Gold x1.5 + Beach x1.5 = x3, owner decision), and a Mother Cat's own add to the best cat's (`Util.MutationMult`). `cat.Mutation` is the look it shows, `cat.Mutations` all it has: read them with `Util.GetMutations`. Cat size doesn't depend on rarity; 2x is the limit. A cat may eat an island's mutation fish any number of times until it has that mutation, then only other islands' (owner decision 2026-12-24).
+- The first box of a new player hatches in 10 seconds; tutorials are pictures with few words (owner decisions 2026-12-27).
 - Only one Mother Cat equipped at a time; Mother Cat rewards are claimed in zone order.
 
 **Mother cats and hits**
 - She wanders in her zone, chases a thief all the way to the StartArea, then walks home, always visibly and never teleporting. Several thieves: in pick-up order. She sprints only right after a box is picked up (far from her, or outside her zone) until she is close once; after that always normal speed, however far the thief gets (owner decision 2026-12-24). A box dropped outside her zone stays where the thief was hit. She sleeps at night.
 - Bat: no hits in the start area, on islands or at night.
-- At night, players already in the StartArea stay put.
+- At night, players already in the StartArea stay put. Anybody in the zones is sent back at any moment of the night (owner decision 2026-12-27).
+- Shop and Home buttons (`GoService`): never from the zones; on touch at the top right edge under the Settings row, overlapping nothing (owner request 2026-12-27): keep that place free. A new thing that moves or holds a player must be refused or ended there.
 
 **Shows (hatching, catching):** no words during the animation, not even the rarity's name; only the card at the end has text. Turning water must look like real water (`Controllers.WaterFx`). The ferry's wave rises out of the flat sea ahead of the boat and the boat jumps over it, big and fun (owner decision 2026-12-24); never a solid, standing wave. The cat in the back stays seated on the boat during the jump.
 
@@ -58,41 +60,47 @@ Guidance for Claude when working on **Capture Feline Friends**, a Roblox simulat
 - Toucan Tropics: no decorations on the paths (run `TropicsDress.ClearPaths(isl)` after adding any).
 - Keep the old cat models (`ServerStorage.CatModelsOld`). The cats' sit comes from `sit.py`, not from `rest.py`.
 
-**Previews and videos:** the game's logo and name at beginning and end, no other text; all rarities opening quickly near the start, one clean shot each that ends while the box is still seen; a mix of the whole game with ferry and fishing early, box openings and the new zones; no line-up of cats; never show the cat inside a box; real gameplay only (no Blender renders, prices, Robux panels or advertising text).
+**Previews and videos:** the game's logo and name at beginning and end, no other text; all rarities opening quickly near the start, one clean shot each that ends while the box is still seen; a mix of the whole game with ferry and fishing early, box openings and the new zones; no line-up of cats; never show the cat inside a box; real gameplay only (no Blender renders, prices, Robux panels or advertising text). TikTok videos: 9:16, no title at the start (cats at once), logo and name only at the end; no tutorial arrow in any video (owner decision 2026-12-25).
+
+**Opening film (gameplan §19):** one short zoom (14 s) from Neon Nekyo low through every zone to the player, not from above; no words, voice, title or logo; the game's own music (owner decision 2026-12-26). First-time players only, Skip at the top right all the time; the tutorial follows whether it was watched or skipped. Pop-ups that open by themselves wait while the player attribute `Intro` is set.
 
 **Group reward:** no Roblox API can check a like; never claim it is checked. The crate is from the player's farthest zone: 80% Epic and 20% Legendary, or 80% Legendary and 20% Mythic where a zone has no Epics; the reel shows all its cats.
+
+**Limited tab:** the Santa Crate's cats (Legendary to Divine) can't be sold and earn a share of the best ordinary cat with a least amount (`Config.Limited`); never show their income there, and nowhere a percentage of the best cat, only the value (owner decision 2026-12-27); keep the odds on the tab and its `HatchNowOk` check. Late receipts still give their cats.
 
 ## Map
 
 Reference: gameplan.md §1 (its plot, path, hub and shop coordinates may be outdated: read the live parts).
 
 - `Workspace.Map.Zones/<Zone>`: StartArea, CatMeadow, SunnyDesert, SnowyPeaks, CoralLagoon, CrystalGarden, CatCastle, Jungle, Cavern, Volcanic, Sky, Galaxy, Tokyo, along +Z. Read `StartZ`/`EndZ`/`ZoneIndex`; never hard-code zone Z values. Side walls at x ±90 in the zones.
+- The spawn island is one ellipse: its numbers are in `ServerStorage.ValleyKit` and `Exports/MapWork/ground.py`, change both. Keep the space behind the plots free of trees (larger houses are planned there, owner decision 2026-12-25).
 - `PlayerPlots/Plot1–6` (`PlotId`, `OwnerUserId`): `Cushion.Radius` changes as the bed grows; plots are turned, so read `CatWheel`'s `Yaw`.
 - `Barriers` (invisible walls), `MotherCatSpots` (starting points), `StartArea.PetStore`, `StartArea.FishingDock`, `StartArea.NightBarrier`. `CatSpawns` is unused.
+- Houses (gameplan §17): bought in the shop's Cat Bed tab, a fenced yard replaces the bed (its parts wait in `ServerStorage.BedOf<Plot>`), the rooms hang 180 to 260 studs under the plot. Numbers in `Config.House`; house 250M Bells, furniture tiers 2M, 50M, 2B and 100B times the kind's weight (owner decision 2026-12-25). The Cats window only assigns rooms; play starts at the cat, a bath at the tub; cats run there, never teleport, and are smaller inside the house; the pet roams there too; at most five cats per room, never mentioned before a player tries a sixth (owner decision 2026-12-25). In the house a thing or cat shows one small push button that opens its options in a circle around it (`HouseUseController`; what a piece can do: `Config.House.Things`), never big prompts or many buttons at once; player and camera are locked during shows like petting, bathing and cooking (`HouseLock`); no petting while lying in bed (owner decisions 2026-12-26). Cat needs only inside the house, hearts only (no Bells, no punishment); bowls are always full; snacks give no boosts, are eaten only on a tap or click, three bites each (owner decisions 2026-12-25). Call `HouseDecorService.StandUp` before moving a player.
 - Islands: `FishingIsland`, `RainforestIsland`, listed in `Config.Fishing.Places`. **Islands stay at negative Z**: zone scripts recognise zones by Z. A new island needs its own bat.
 - Rebuild a zone's decorations with `require(ServerStorage.ZoneDress:Clone()).Build("<Zone>")` (SunnyDesert to CatCastle) or `ZoneDressNew` (Jungle on); hand edits there are lost. Landmarks: `ZoneWonders`. Place library models (`MapModels`) with `ValleyKit`. Style: `Exports/MapWork/STYLE.md`.
 - Scenery boxes must not land on needs a `BoxKeepOut` plate (`ValleyKit.keepOut`). Tag new invisible walls `PetWall`, or pets walk through them.
 - Players and mother cats walk through zone decorations (over 1.2 studs tall: CanCollide off). Boxes are walk-through too.
 - Build decorations as small Models so `DecorLodController` hides them whole (`LodKeep` = never hide).
 - Parts can't be longer than 2048 studs.
-- **Streaming resends far scenery in its server state:** reapply local changes to map parts when they arrive (see `IslandGateController`).
+- **Streaming resends far scenery in its server state:** reapply local changes to map parts when they arrive (see `IslandGateController`). `StreamingTargetRadius` is 768 (owner decision 2026-12-27); a smaller one needs more places in `ConfigIntro.Focus`, or the opening film shows gaps.
 
 ## Code conventions
 
 - Luau with `--!strict` where practical. Typed config tables. `task.*`, never `wait`/`spawn`/`delay`.
 - Layout (gameplan §14): `ReplicatedStorage.Shared`, `.Remotes`, `.Assets`; `ServerScriptService.Main` + `Services/*`; `StarterPlayerScripts.ClientMain` + `Controllers/*`.
-- **All tunable numbers go in `ReplicatedStorage.Shared.Config`.** No magic numbers in services.
+- **All tunable numbers go in `ReplicatedStorage.Shared.Config`.** No magic numbers in services. `Config.House` is in `Shared.ConfigHouse` (a script holds at most 200,000 characters).
 - **Server is the authority** for Bells, cats, slots, box rolls and timers. Clients send requests; the server validates (distance, Day phase, ownership, cost, already carrying) and replies.
 - Data: `DataStoreService`, key `"User_" .. player.UserId`, `UpdateAsync` in `pcall`, autosave + save on leave + `BindToClose`. Bells and cats are in the value's `Data` field, next to `Lock`.
 - Day/night runs on a shared UTC clock. Read the time from `DayNightService`/`DayNightController`, never from `Lighting.ClockTime`. Only `DayNightController` writes to `Lighting` (looks in `Config.Lighting`; the darkness of shows is the attribute `ShowDark`).
 - `Config.FirstSteps`: append steps, never renumber; never put `data.FirstSteps` in `template()`.
 - `LeaderboardService` packs values above 1e17 as a logarithm. Test the boards with `LeaderboardController`'s `Fake`, never by writing to the store.
 
-**UI:** cute, cat-themed, pastel, bouncy tweens. Pop-ups stay subtle and clean (owner decision): build notices with `NotifyController.Card`/`Place`, one column at the top, right under Bells and speed (on phones too), which stand at the screen's very top; the game is sideways only on phones (`StarterGui.ScreenOrientation` LandscapeSensor, owner decision 2026-12-24); rare box alerts only after the loading screen and the welcome card. Small gold words on cream use `C.GoldText`, never `GoldDark`. Tabs with `UIKit.PaintTab`, grey buttons with `UIKit.SetEnabled`. Build windows with `UIKit.Window`/`Button`/`CloseButton`; bars and full-screen flashes with `UIKit.Bar`/`BarSize`/`Cover` (phone notches). Things at the left or right edge go in `UIKit.Edge(gui)`, so phones held sideways show them at the real edge; things halfway up the screen stay clear of the camera on its side (`UIKit.Edge(gui, true)`, owner decision 2026-12-24); on touch the day timer stands top left with the feed button and its list to the right of it when held sideways (clear of the camera, owner decision 2026-12-24); Inventory, Index and the hatching boxes stay clear of the jump button: put things on that side in `InventoryGui`'s `Side` frame (owner decision 2026-12-24). Write emoji in texts; `UIKit` swaps them for painted icons (add new ones to its `EMOJI`). Guis with `UIKit.AutoScale`: divide screen pixels by the UIScale. Things at the bottom middle stand on `UIKit.TutorialTop()`. Auto-sized text stops at 100 pixels.
+**UI:** cute, cat-themed, pastel, bouncy tweens. Windows and zone cards are detailed and animated through `Controllers.UIFx`, each with its own look, never a copy of another game (owner decision 2026-12-27); notices stay small: build them with `NotifyController.Card`/`Place`, one column at the top, right under Bells and speed (on phones too), which stand at the screen's very top; the game is sideways only on phones (`StarterGui.ScreenOrientation` LandscapeSensor, owner decision 2026-12-24); rare box alerts only after the loading screen and the welcome card. Small gold words on cream use `C.GoldText`, never `GoldDark`. Tabs with `UIKit.PaintTab`, grey buttons with `UIKit.SetEnabled`. Call `UIKit.CloseOthers` before opening a big window. On phones nothing stands under Roblox's menu and chat buttons at the top left (owner request 2026-12-25). Build windows with `UIKit.Window`/`Button`/`CloseButton`; bars and full-screen flashes with `UIKit.Bar`/`BarSize`/`Cover` (phone notches). Things at the left or right edge go in `UIKit.Edge(gui)`, so phones held sideways show them at the real edge; things halfway up the screen stay clear of the camera on its side (`UIKit.Edge(gui, true)`, owner decision 2026-12-24); on touch the day timer stands top left with the feed button and its list to the right of it when held sideways (clear of the camera, owner decision 2026-12-24); Inventory, Index and the hatching boxes stay clear of the jump button: put things on that side in `InventoryGui`'s `Side` frame (owner decision 2026-12-24); the hatching boxes stay behind one button above Inventory that slides them out to its left, gone when nothing hatches, with a red (hatching) and a green (ready) number in its corner and no timer on it (owner decision 2026-12-25). Write emoji in texts; `UIKit` swaps them for painted icons (add new ones to its `EMOJI`). Guis with `UIKit.AutoScale`: divide screen pixels by the UIScale. Things at the bottom middle stand on `UIKit.TutorialTop()`. Auto-sized text stops at 100 pixels.
 
 **Controllers:** every new pop-up must work with one (`Controllers.PadMenu`): build it with `UIKit.Window` or call `UIKit.Track(frame, back)`, connect its X with `UIKit.OnClose`, write keys in hints through `UIKit.Keys(text)`/`UIKit.SetKey`, and give new keys a gamepad binding in `ReplicatedStorage.Inputs`.
 
-**Sound:** `SoundController.Play(name)`, settings in `Config.Sounds.Effects` (Audio API, no `Sound` objects). Gentle (owner decision): effects peak around 0.08–0.15 on an `AudioAnalyzer`, music below them; give each a `Cooldown`; no sound on anything that fires every second. New audio needs permission for this experience.
+**Sound:** `SoundController.Play(name)`, settings in `Config.Sounds.Effects` (Audio API, no `Sound` objects). Repeated effects play at a random pitch of 0.92 to 1.08; house sounds must sound real (owner decisions 2026-12-27). Gentle (owner decision): effects peak around 0.08–0.15 on an `AudioAnalyzer`, music below them; give each a `Cooldown`; no sound on anything that fires every second. New audio needs permission for this experience.
 
 **Motion and effects**
 - Bobs and wags use accumulated phases (`phase += dt * speed`), never `sin(os.clock() * speed)` with a changing speed.
@@ -100,6 +108,7 @@ Reference: gameplan.md §1 (its plot, path, hub and shop coordinates may be outd
 - Avatars use AnimationConstraint joints: bend an arm through the joint's `Transform` in PreSimulation, not `Attachment0`.
 - Moving previews go through `Shared.PreviewClock`. In a WorldModel move only a rigged cat's Root part, never `PivotTo` every frame.
 - Honour `Glass.Calm` (reduced motion); never flash more than twice a second.
+- Things that move every frame ask `Controllers.Pace` how often (phones and slow devices less); compare lag numbers only by switching one thing on and off in the same moment.
 - `PointLight`s: cats about 0.1–0.15, boxes at most 0.5 (Divine 0.18), or white fur burns out.
 
 ## Cats and models

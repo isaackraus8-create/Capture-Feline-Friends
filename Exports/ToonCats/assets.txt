@@ -225,3 +225,11 @@ GrottoToucanCoat (group) 137037096363909
 GrottoGoldCoat (group) 88429204102261
 GrottoDiamondCoat (group) 73055778290128
 GrottoRainbowCoat (group) 83776099451781
+XmasCats pack (group) 96583238784732
+XmasBeachCoats (group) 86624249058289
+XmasToucanCoats (group) 127089292402410
+XmasRests (group) 138475646705702
+SantaCrate (group) 106939718479646
+
+Lion manes fixed 2026-12-27 (group): GoldenLionCat 91509374146802 SolarEclipseLion 92960765276606 SolarInfernoLion 140111703208889 SpiralGalaxyLion 115059669824263 VinemaneLion 128270780847420 SunAngel 114386760469399 EternalMonarch 93377739017334 HolyAngel 74947457664193 VoidGeodeCat 109656210795699
+PrimalCreatorJaguar crown (group) 116963085228565

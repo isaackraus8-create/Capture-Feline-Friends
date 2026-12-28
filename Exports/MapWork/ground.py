@@ -1,16 +1,18 @@
 # The painted ground and paving of the spawn and Cat Meadow. Positions here are ROBLOX x, z (the model origin is the world origin): blender y = -z.
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-CX, CZ, A, B = 0, 80, 172, 190            # the spawn bowl: an ellipse whose edge meets the valley (x 90) at z 240
-HUB = (0, 95); PLOTS = [(s * 66, 95 + d) if d else (s * 98, 95) for s in (-1, 1) for d in (-76, 0, 76)]
+CX, CZ, A, B = 0, 29.5, 240, 227.5            # the spawn bowl: an ellipse whose edge meets the valley (x 90) at z 240
+HUB = (0, 55); PLOTS = [(s * 90, 55 + d) if d else (s * 130, 55) for s in (-1, 1) for d in (-92, 0, 92)]      # (bigger since 2026-12-25)
 def seg(px, pz, a, b, r):
     ax, az = a; bx, bz = b; t = np.clip(((px - ax) * (bx - ax) + (pz - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2), 0, 1); return np.hypot(px - ax - t * (bx - ax), pz - az - t * (bz - az)) - r
 def smin(a, b, k=7.0): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
+def terrace(x, z): qx, qz = np.abs(x) - 47.5, np.abs(z + 129) - 8; return np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - 6
 def bed_end(p): d = np.array([HUB[0] - p[0], HUB[1] - p[1]], float); d /= np.linalg.norm(d); return tuple(np.array(p) + d * 29)
 def spawn(x, z):
-    d = np.hypot(x - HUB[0], z - HUB[1]) - 33; d = smin(d, seg(x, z, (0, -8), (0, 262), 11.5)); d = smin(d, np.hypot(x * .86, z + 12) - 29, 10); d = smin(d, seg(x, z, (-30, -39), (30, -39), 9), 8)
+    d = np.hypot(x - HUB[0], z - HUB[1]) - 33; d = smin(d, seg(x, z, (0, -96), (0, 262), 11.5)); d = smin(d, np.hypot(x * .86, z + 100) - 29, 10); d = smin(d, seg(x, z, (-30, -127), (30, -127), 9), 8)
     for p in PLOTS: d = smin(d, seg(x, z, HUB, bed_end(p), 6.8), 9)
-    return smin(d, seg(x, z, (-24, -30), (-131, -45), 6), 9)
+    d = smin(d, terrace(x, z), 6)      # (the paving reaches the shop's front, benches and pots stand on it; owner request 2026-12-27)
+    return smin(d, seg(x, z, (-24, -118), (-194, -107), 6), 9)
 def meadow_x(z): return 15 * np.sin((z - 240) / 160 * 6.28318) * np.clip((z - 240) / 30, 0, 1) * np.clip((400 - z) / 24, 0, 1)
 def meadow(x, z): return np.abs(x - meadow_x(z)) * .94 - 8.5 - 1.1 * np.sin(z * .21) - .8 * np.sin(z * .47 + 1)
 def grid(f, x0, x1, z0, z1, st):
@@ -96,6 +98,7 @@ def kerb(m, f, x0, x1, z0, z1, step, rg, skip=lambda x, z: False):
     m.on("Kerb", ao=False)
     for ch in chains:
         d = np.r_[0, np.cumsum(np.hypot(*np.diff(ch, axis=0).T))]; n = max(int(d[-1] / step), 1)
+        if d[-1] < 3: continue      # (a scrap where the edge ran through a grid point: a stone there lies crooked)
         for i in range(n):
             t = (i + .5) * d[-1] / n; p = [np.interp(t, d, ch[:, k]) for k in (0, 1)]; a = [np.interp(max(t - 1.5, 0), d, ch[:, k]) for k in (0, 1)]; b = [np.interp(min(t + 1.5, d[-1]), d, ch[:, k]) for k in (0, 1)]
             if skip(*p): continue

@@ -1,0 +1,2 @@
+ZF CatBedRoyal 1 0.26 at (0.02, 2.32, 0.97) n (0.0, 1.0, 0.0) Main/Main
+ZF done home_b

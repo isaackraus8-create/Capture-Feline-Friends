@@ -196,13 +196,15 @@ def install(D, C_, coatm):
             s.pipe("Acc", Q, [.50 * z * (1 - .86 * j / 8) for j in range(9)], [rgb(col) * (1 - j / 8) + rgb(col2) * (j / 8) for j in range(9)], {"Neck": .6, "Chest": .4}, 6); [s.bead("Glow", Q[j] + e * .40 * z * (1 - .8 * j / 8), .17 * z * (1.2 - j / 8), rgb(col2), {"Neck": .6, "Chest": .4}) for j in (2, 4, 6)]
     add("a_kraken", a_kraken)
     # ------------------------------------------------------------------------------------------------ jungle, volcano and sky
-    def a_headdress(s, cols=("ff6a3a", "ffd24a", "2fb8a0"), tip="fff4d0", band="f2c14e", gem="2fb87a", n=11, L=4.6, z=1.0):
+    def a_headdress(s, cols=("ff6a3a", "ffd24a", "2fb8a0"), tip="fff4d0", band="f2c14e", gem="2fb87a", n=11, L=4.6, z=1.0, base=.45):      # (base: how far from its middle the feathers start; they stand in a gold band that sits on the head)
         c = s.c; h = c.hs; q = c.H + A(0, 1.7, .5) * h
         for r in (1, 0):
             for i in range(n - r):
-                a = (-1.35 + 2.7 * (i + .5 * r) / (n - 1)); e = A(math.sin(a), math.cos(a), .18 + .12 * r); b = q + unit(e) * 2.5 * h; s.leaf("Acc", b, e, A(0, 0, -1), L * h * z * (1 if r else .68) * (1 - .14 * abs(a)), .62 * h * z, rgb(cols[(i + r) % len(cols)]), HD, .06, np.clip(rgb(cols[(i + r + (0 if r else 1)) % len(cols)]) * (1.12 if r else .9), 0, 1))
+                a = (-1.35 + 2.7 * (i + .5 * r) / (n - 1)); e = A(math.sin(a), math.cos(a), .18 + .12 * r); b = q + unit(e) * base * h + A(0, 0, (0 if r else -.42) + .16 * (i % 2)) * h; s.leaf("Acc", b, e, A(0, 0, -1), L * h * z * (1 if r else .68) * (1 - .14 * abs(a)), .62 * h * z, rgb(cols[(i + r) % len(cols)]), HD, .06, np.clip(rgb(cols[(i + r + (0 if r else 1)) % len(cols)]) * (1.12 if r else .9), 0, 1))
                 if r: s.bead("Glow", b + unit(e) * L * h * z * .90 + A(0, 0, -.12), .24 * h, rgb(gem), HD)
-        P = [s.on("head", c.H + A(0, 1.75, 0) * h + A(math.sin(a), .35, -math.cos(a)) * 9, -A(math.sin(a), .35, -math.cos(a))) for a in (-.8 + 1.6 * i / 6 for i in range(7))]; s.pipe("Metal", [p[0] + p[1] * .08 for p in P], [.30 * h] * 7, [rgb(band)] * 7, HD, 5); g = P[3]; s.gem("Gem", g[0] + g[1] * .30, g[1], .52 * h, .62 * h, rgb(gem), HD)
+        P = [s.on("head", c.H + A(math.sin(a) * 9, math.cos(a) * 9, .42) * h, -A(math.sin(a), math.cos(a), 0)) for a in (-.95 + 1.9 * i / 12 for i in range(13))]; s.pipe("Metal", [p[0] + A(0, 0, -.1) * h + unit(p[0] - c.H) * .10 * h for p in P], [.34 * h] * 13, [rgb(band)] * 13, HD, 6)
+        for i in (2, 4, 6, 8, 10): p = P[i]; s.bead("Glow" if i % 4 == 2 else "Metal", p[0] + unit(p[0] - c.H) * .22 * h + A(0, 0, -.38) * h, .26 * h, rgb(gem if i % 4 == 2 else band), HD)
+        g = s.on("head", c.H + A(0, 9, -.75) * h, (0, -1, 0)); s.gem("Gem", g[0] + g[1] * .30, g[1], .52 * h, .62 * h, rgb(gem), HD)
     add("a_headdress", a_headdress)
     def a_casque(s, col="4fc06a", col2="ffd24a", z=1.0):
         """a chameleon's crest: a tall fin over the back of the head"""

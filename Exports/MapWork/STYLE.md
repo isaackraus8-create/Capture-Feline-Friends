@@ -1,4 +1,4 @@
-# Map style guide (Capture Feline Friends, 2026-12-22)
+# Map style guide (Steal a Feline Friend!, 2026-12-22)
 
 Owner's wish: a cosy, painted, toy-like world with depth; a valley of rocky terraces with grass tops, waterfalls and ruins; a round
 spawn with a free-standing pink pet store. References are inspiration only: never copy a design from them, no creatures from them.

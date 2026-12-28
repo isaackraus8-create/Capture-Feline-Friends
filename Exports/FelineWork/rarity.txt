@@ -178,3 +178,9 @@ EternalSakuraDragon Tokyo|Eternal|false
 DivineRaiju Tokyo|Divine|false
 Mother_Tokyo Tokyo|Mother|false
 CarouselCat CatMeadow|Cosmic|false
+GingerbreadCat CatMeadow|Legendary|false
+PeppermintCat CatMeadow|Mythic|false
+EvergreenCat CatMeadow|Cosmic|false
+MidnightReindeer CatMeadow|Secret|false
+EternalSantaClaws CatMeadow|Eternal|false
+DivineNorthStar CatMeadow|Divine|false

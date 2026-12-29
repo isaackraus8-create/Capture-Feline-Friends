@@ -29,7 +29,7 @@ clamp = lambda x, a, b: min(max(x, a), b)
 def kind(cid):
     r = RARITY.get(cid, ["", "Common"])[1]; return "KITTEN" if cid.endswith("Kitten") else "FIERCE" if r in ("Secret", "Eternal", "Divine") or cid.startswith("Mother_") else "ADULT"
 from tweaks import TWEAK
-import newcats, variety, variety2, mamas, details, tokyo, weekcat, cavern2, xmas
+import newcats, variety, variety2, mamas, details, tokyo, weekcat, cavern2, xmas, sleepcat
 def coat_length(raw, tail):
     """0 no fur, 1 short, 2 medium, 3 long: from the breed (fluff and shag of its FelineWork design)"""
     f, g = raw.get("fluff", .4), raw.get("shag", 0); return 0 if f == 0 else 3 if g >= .3 or f >= .85 else 2 if f >= .55 or g > 0 or tail == "plume" else 1
@@ -246,7 +246,7 @@ class ToonDresser(Dresser):
             def lid(buf, f):
                 up_ = [E.rim(math.pi * (1 - i / 12), lw(math.pi * (1 - i / 12)) + .01) for i in range(13)]; lo = [(u, min(max(f(u / E.W), E.rim(-math.acos(clamp(u / E.W, -1, 1)), .04)[1]), v)) for u, v in up_]; V, q = lathe([[E.P(u0 + (u1 - u0) * r / 5, v0 + (v1 - v0) * r / 5, .080 + .001 * r) for (u0, v0), (u1, v1) in zip(up_, lo)] for r in range(6)], False); s.lids.append((buf, len(s.buf(buf).c), V, E.n, 1.0)); s.buf(buf).add(V, q, ink, HD, out=out)
                 V, q = lathe([[E.P(u, v + .01 * k, .090) for u, v in lo], [E.P(u, v - .085 * k * (1 - .5 * (u / E.W) ** 2), .086) for u, v in lo]], False); s.buf(buf).add(V, q, ink, HD, out=out)
-            lid("LidAngry", lambda u: E.T * (.30 + .50 * u) + E.tl * u * E.W); lid("LidHalf", lambda u: E.T * .10 + E.tl * u * E.W * .8)
+            lid("LidAngry", lambda u: E.T * (.30 + .50 * u) + E.tl * u * E.W); dz = sp.get("drowsy"); lid("LidHalf", (lambda u: E.T * (.20 - .34 * u + .20 * (1 - u * u))) if dz else lambda u: E.T * .10 + E.tl * u * E.W * .8)
             big = lambda a: (-.04 * E.W + min(E.W * .74, ph) * math.cos(a), vc + ph * .98 * math.sin(a)); fan("EyeWide", big, pc, .070)
             for gu, gv, gr in ((-.26 * sx, .42, .24), (.22 * sx, -.34, .11)): gu, gv, gr = gu * E.W, gv * E.T, gr * E.W; s.buf("EyeWide").add([E.P(gu, gv, .084)] + [E.P(gu + gr * math.cos(a), gv + gr * math.sin(a), .082) for a in ang[::2]], [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], A(1, 1, 1), HD, out=out)
         # nose, mouth, whiskers
@@ -278,7 +278,7 @@ import acc2; acc2.install(ToonDresser, ToonCoat, coatm)
 import acc3; acc3.install(ToonDresser, ToonCoat, coatm)
 import acc4; acc4.install(ToonDresser, ToonCoat, coatm)
 import acc5; acc5.install(ToonDresser, ToonCoat, coatm)
-import acc6; acc6.install(ToonDresser, ToonCoat, coatm); import acc7; acc7.install(ToonDresser, ToonCoat, coatm); import acc8; acc8.install(ToonDresser, ToonCoat, coatm); import acc9; acc9.install(ToonDresser, ToonCoat, coatm)
+import acc6; acc6.install(ToonDresser, ToonCoat, coatm); import acc7; acc7.install(ToonDresser, ToonCoat, coatm); import acc8; acc8.install(ToonDresser, ToonCoat, coatm); import acc9; acc9.install(ToonDresser, ToonCoat, coatm); import acc10; acc10.install(ToonDresser, ToonCoat, coatm)
 
 # ---------------------------------------------------------------- one cat
 def normals(sculpt_v, sculpt_q, V, Nlow, n=14):

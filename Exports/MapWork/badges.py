@@ -15,10 +15,10 @@ def mama(m): # a big cat with a crown and her kitten
 def legend(m): # on a golden star
     put(m, starry, at(0, .9, -.05, 1.75)); put(m, lambda q: kitten(q, WHITE, True), at(0, -.3, -.15, 1.0)); [put(m, sparkle, at(x, -.8, z, s)) for x, z, s in ((-1.6, -1.15, .34), (1.6, -1.2, .34))]
 L = [("welcome", welcome, (1, .95, .98), (1, .50, .62)), ("friend", friend, (.90, 1, .88), (.36, .80, .62)), ("fishing", fishing, (.90, 1, 1), (.30, .68, .95)), ("mama", mama, (1, .93, .98), (.62, .45, .93)), ("legend", legend, (1, 1, .88), (1, .66, .25))]
-icons.ORDER[:] = [(n, f) for n, f, _, _ in L]
-if __name__ == "__main__":
-    render(px=512, cols=5, out="badges_big")
-    i = bpy.data.images.load(os.path.join(HERE, "out", "ui", "badges_big.png")); w, h = i.size; q = np.array(i.pixels[:], np.float32).reshape(h, w, 4); N = 512
+def make(L, big="badges_big", sheet="badge_sheet"):
+    icons.ORDER[:] = [(n, f) for n, f, _, _ in L]
+    render(px=512, cols=len(L), out=big)
+    i = bpy.data.images.load(os.path.join(HERE, "out", "ui", big + ".png")); w, h = i.size; q = np.array(i.pixels[:], np.float32).reshape(h, w, 4); N = 512
     y, x = np.mgrid[0:N, 0:N] / N; d = np.hypot(x - .5, y - .5); t = np.clip(d / .55, 0, 1)[..., None]; an = np.arctan2(y - .5, x - .5); S = []
     def save(a, n): z = bpy.data.images.new("o", a.shape[1], a.shape[0]); z.pixels.foreach_set(np.dstack([a, np.ones(a.shape[:2])]).astype(np.float32).ravel()); z.filepath_raw = os.path.join(HERE, "out", "ui", n + ".png"); z.file_format = "PNG"; z.save()
     k = .84; g = (np.arange(N) - N / 2) / k + N / 2; e = np.clip(np.floor(g).astype(int), 0, N - 2); f = np.clip(g - e, 0, 1); inside = ((g >= 0) & (g < N)).astype(np.float32)
@@ -27,4 +27,5 @@ if __name__ == "__main__":
         s = q[:, c * N:c * N + N].copy(); s[..., :3] *= s[..., 3:]; s = s[e] * (1 - f)[:, None, None] + s[e + 1] * f[:, None, None]; s = s[:, e] * (1 - f)[None, :, None] + s[:, e + 1] * f[None, :, None]; s *= inside[:, None, None] * inside[None, :, None]
         yy, xx = np.nonzero(s[..., 3] > .5); print("FAR", n, round(float(np.hypot(xx - 256, yy - 256).max()))) # must stay under 256
         o = o * (1 - s[..., 3:]) + s[..., :3]; save(o, "badge_" + n); S.append(np.where((d < .5)[..., None], o, 1))
-    save(np.concatenate(S, 1), "badge_sheet")
+    save(np.concatenate(S, 1), sheet)
+if __name__ == "__main__": make(L)
